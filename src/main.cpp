@@ -12,13 +12,18 @@
 //     then a slow ramp forward 5, 10, ... 50 %, 1 s each -> stop 2 s.
 //   On the ramp note the smallest % where the motor reliably starts:
 //   that is MIN_DUTY_PCT for step 4.
+//
+// TEST_MODE 4 - wiring check with a multimeter (sensor not needed).
+//   Driver awake, both channels steady forward 100 % (no PWM), forever.
+//   Expected voltages to GND: STBY ~3.3 V, AIN1/BIN1 ~3.3 V, AIN2/BIN2 0 V,
+//   VM ~5 V, and between AO1 and AO2 (or BO1 and BO2) ~5 V.
 
 #include <Arduino.h>
 #include <Wire.h>
 #include "config.h"
 
 // ---------- Settings ----------
-const int   TEST_MODE      = 3;     // 2 = angle, 3 = motor test
+const int   TEST_MODE      = 4;     // 2 = angle, 3 = motor test, 4 = wiring check
 const bool  INVERT_DIRECTION = false;  // true = swap forward and backward
 const char  TILT_AXIS      = 'X';   // tilt around sensor X ('X') or Y ('Y')
 const float FILTER_ALPHA   = 0.2;   // 0..1, smaller = smoother but slower
@@ -277,6 +282,10 @@ void setup() {
   if (TEST_MODE == 3) {
     Serial.println("TEST_MODE 3: motor test, sensor not used");
     digitalWrite(PIN_STBY, HIGH);  // wake the driver
+  } else if (TEST_MODE == 4) {
+    Serial.println("TEST_MODE 4: steady forward 100 %, measure the voltages");
+    digitalWrite(PIN_STBY, HIGH);  // wake the driver
+    setBothMotors(100);
   } else {
     Wire.begin();               // SDA = D4, SCL = D5 on XIAO
     Wire.setClock(400000);      // fast I2C, 400 kHz
@@ -285,6 +294,16 @@ void setup() {
 }
 
 void loop() {
-  if (TEST_MODE == 3) motorTestLoop();
-  else                angleTestLoop();
+  if (TEST_MODE == 3) {
+    motorTestLoop();
+  } else if (TEST_MODE == 4) {
+    // Nothing to do, outputs stay as set in setup(). Just say we're alive.
+    static uint32_t last = 0;
+    if (millis() - last >= 2000) {
+      last = millis();
+      Serial.println("forward 100 %, STBY = 1");
+    }
+  } else {
+    angleTestLoop();
+  }
 }
