@@ -6,13 +6,13 @@
     <marker id="ah-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7048e8"/></marker>
     <marker id="ah-k" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#222"/></marker>
 
-    <!-- Центр мас: класичний знак -->
+    <!-- Center of mass: classic symbol -->
     <g id="com">
       <circle r="7" fill="#fff" stroke="#222" stroke-width="1.5"/>
       <path d="M0,0 L0,-7 A7,7 0 0 1 7,0 Z M0,0 L0,7 A7,7 0 0 1 -7,0 Z" fill="#222"/>
     </g>
 
-    <!-- Колесо збоку (прозоре, щоб було видно корпус) -->
+    <!-- Wheel, side view (transparent so the body shows through) -->
     <g id="wheel-side">
       <circle r="90" fill="none" stroke="#555" stroke-width="7" opacity="0.85"/>
       <circle r="86" fill="#f1f3f5" fill-opacity="0.35" stroke="none"/>
@@ -24,7 +24,7 @@
       </g>
     </g>
 
-    <!-- Корпус-маятник збоку: дві пластини, мотор між ними, АКБ і свинець знизу -->
+    <!-- Pendulum body, side view: two plates, motor between them, battery and lead below -->
     <g id="body-side">
       <rect x="-22" y="-40" width="12" height="80" fill="#e0b989" stroke="#8a6a45"/>
       <rect x="10" y="-40" width="12" height="80" fill="#e0b989" stroke="#8a6a45"/>
@@ -37,28 +37,28 @@
 
   <rect width="1000" height="530" fill="#ffffff"/>
 
-  <!-- ============ Панель 1: вигляд спереду ============ -->
+  <!-- ============ Panel 1: front view ============ -->
   <text x="170" y="30" text-anchor="middle" font-size="16" font-weight="bold">1. Вигляд спереду</text>
   <text x="170" y="50" text-anchor="middle" fill="#555">два колеса на одній осі</text>
   <g transform="translate(170,250)">
     <line x1="-150" y1="90" x2="150" y2="90" stroke="#222" stroke-width="2"/>
     <g stroke="#ccc" stroke-width="1"><line x1="-150" y1="96" x2="-140" y2="90"/><line x1="-120" y1="96" x2="-110" y2="90"/><line x1="-90" y1="96" x2="-80" y2="90"/><line x1="-60" y1="96" x2="-50" y2="90"/><line x1="-30" y1="96" x2="-20" y2="90"/><line x1="0" y1="96" x2="10" y2="90"/><line x1="30" y1="96" x2="40" y2="90"/><line x1="60" y1="96" x2="70" y2="90"/><line x1="90" y1="96" x2="100" y2="90"/><line x1="120" y1="96" x2="130" y2="90"/></g>
-    <!-- вісь -->
+    <!-- axle -->
     <line x1="-110" y1="0" x2="110" y2="0" stroke="#888" stroke-dasharray="6 4"/>
-    <!-- мотори (за пластиною) -->
+    <!-- motors (behind the plate) -->
     <rect x="-68" y="-11" width="64" height="22" rx="3" fill="#8a9bb0" stroke="#4a5a70"/>
     <rect x="4" y="-11" width="64" height="22" rx="3" fill="#8a9bb0" stroke="#4a5a70"/>
-    <!-- пластина фанери (напівпрозора) -->
+    <!-- plywood plate (semi-transparent) -->
     <rect x="-62" y="-40" width="124" height="80" fill="#e0b989" fill-opacity="0.55" stroke="#8a6a45"/>
-    <!-- АКБ у тримачі + свинець -->
+    <!-- battery in holder + lead -->
     <rect x="-58" y="40" width="116" height="30" rx="3" fill="#ced4da" stroke="#495057"/>
     <rect x="-50" y="47" width="100" height="16" rx="8" fill="#4c9a5b" stroke="#2b5d36"/>
     <rect x="-58" y="70" width="116" height="9" rx="2" fill="#495057" stroke="#212529"/>
-    <!-- колеса -->
+    <!-- wheels -->
     <rect x="-90" y="-90" width="20" height="180" rx="5" fill="#555"/>
     <rect x="70" y="-90" width="20" height="180" rx="5" fill="#555"/>
     <use href="#com" x="0" y="30"/>
-    <!-- підписи -->
+    <!-- labels -->
     <g font-size="12" fill="#333">
       <text x="-112" y="-102" text-anchor="middle">колесо Ø90</text>
       <line x1="-80" y1="-98" x2="-80" y2="-91" stroke="#333"/>
@@ -72,7 +72,7 @@
   <text x="170" y="378" text-anchor="middle" font-size="12">АКБ 14500 + свинець — внизу, під віссю</text>
   <g font-size="12"><use href="#com" x="72" y="404"/><text x="86" y="408">центр мас (ЦМ) — нижче осі коліс</text></g>
 
-  <!-- ============ Панель 2: збоку, стоїть ============ -->
+  <!-- ============ Panel 2: side view, at rest ============ -->
   <text x="500" y="30" text-anchor="middle" font-size="16" font-weight="bold">2. Збоку: стоїть</text>
   <text x="500" y="50" text-anchor="middle" fill="#555">корпус висить на осі, як маятник</text>
   <g transform="translate(500,250)">
@@ -91,7 +91,7 @@
   <text x="500" y="378" text-anchor="middle" font-size="12">ЦМ під віссю: робот стоїть сам,</text>
   <text x="500" y="394" text-anchor="middle" font-size="12">балансувати не треба (не як сегвей)</text>
 
-  <!-- ============ Панель 3: збоку, розганяється ============ -->
+  <!-- ============ Panel 3: side view, accelerating ============ -->
   <text x="830" y="30" text-anchor="middle" font-size="16" font-weight="bold">3. Збоку: їде вперед →</text>
   <text x="830" y="50" text-anchor="middle" fill="#555">мотор відштовхується від ваги корпусу</text>
   <g transform="translate(830,250)">
@@ -99,32 +99,31 @@
     <g transform="rotate(-35)"><use href="#body-side"/></g>
     <use href="#wheel-side"/>
     <circle r="4" fill="#222"/>
-    <!-- вертикаль і вісь корпусу, кут φ -->
+    <!-- vertical and body axis, angle φ -->
     <line x1="0" y1="0" x2="0" y2="84" stroke="#888" stroke-dasharray="4 3"/>
     <line x1="0" y1="0" x2="48.2" y2="68.8" stroke="#888" stroke-dasharray="4 3"/>
     <path d="M0,80 A80,80 0 0 0 45.9,65.5" fill="none" stroke="#222" stroke-width="2"/>
     <text x="5" y="77" font-weight="bold" font-size="15" class="halo">φ</text>
-    <!-- ЦМ на нахиленому корпусі: (30·sin35, 30·cos35) -->
+    <!-- CoM on the tilted body: (30·sin35, 30·cos35) -->
     <use href="#com" x="17.2" y="24.6"/>
     <line x1="17.2" y1="32" x2="17.2" y2="72" stroke="#7048e8" stroke-width="2.5" marker-end="url(#ah-p)"/>
     <text x="-6" y="40" text-anchor="end" fill="#7048e8" font-weight="bold" class="halo">mg</text>
-    <!-- плече сили тяжіння -->
-    <!-- момент мотора на колесо (за годинниковою) -->
+    <!-- motor torque on the wheel (clockwise) -->
     <path d="M-86.8,-60.8 A106,106 0 0 1 86.8,-60.8" fill="none" stroke="#d9480f" stroke-width="3" marker-end="url(#ah-o)"/>
     <text x="0" y="-114" text-anchor="middle" fill="#d9480f" font-weight="bold">τ мотора крутить колесо</text>
-    <!-- реакція на корпус (проти годинникової) -->
+    <!-- reaction on the body (counter-clockwise) -->
     <path d="M-58.3,21.2 A62,62 0 0 0 -10.8,61.1" fill="none" stroke="#1971c2" stroke-width="3" marker-end="url(#ah-b)"/>
     <text x="-98" y="48" text-anchor="end" fill="#1971c2" font-weight="bold">−τ</text>
     <text x="-98" y="63" text-anchor="end" fill="#1971c2" font-size="12">реакція</text>
     <text x="-98" y="77" text-anchor="end" fill="#1971c2" font-size="12">на корпус</text>
-    <!-- сила тяги в точці контакту -->
+    <!-- traction force at the contact point -->
     <line x1="0" y1="102" x2="62" y2="102" stroke="#d9480f" stroke-width="3" marker-end="url(#ah-o)"/>
     <text x="68" y="107" fill="#d9480f" font-weight="bold">F = τ / r</text>
   </g>
   <text x="830" y="378" text-anchor="middle" font-size="12">корпус відхиляється на φ, доки його вага</text>
   <text x="830" y="394" text-anchor="middle" font-size="12">не врівноважить момент мотора: m·g·L·sinφ ≈ τ</text>
 
-  <!-- ============ Підсумок ============ -->
+  <!-- ============ Summary ============ -->
   <line x1="40" y1="430" x2="960" y2="430" stroke="#dee2e6"/>
   <text x="40" y="455" font-size="13">Мотор кріпиться до корпусу, тож крутить колесо відносно корпусу. Без ваги внизу корпус просто провернувся б навколо осі, а колеса стояли б.</text>
   <text x="40" y="477" font-size="13">Найбільша тяга — коли корпус горизонтальний (φ = 90°): τ<tspan baseline-shift="sub" font-size="10">max</tspan> = m·g·L. Якщо мотор тягне сильніше, корпус перекидається через вісь («петля»).</text>

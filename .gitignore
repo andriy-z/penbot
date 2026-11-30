@@ -1,7 +1,7 @@
 .pio/
 .vscode/
 
-# KiCad: резервні копії, локи, кеш
+# KiCad: backups, locks, cache
 hardware/*-backups/
 hardware/~*.lck
 hardware/fp-info-cache

@@ -1,14 +1,14 @@
-// penbot: заготовка прошивки.
-// Поки що лише безпечний старт (мотори вимкнені) і перевірка, що плата
-// прошивається й пише в Serial. Етап 1 (швидкість мотора від нахилу)
-// пишемо далі крок за кроком за docs/SPEC.md.
+// penbot: firmware skeleton.
+// For now: safe start (motors off) and a check that the board flashes and
+// prints to Serial. Stage 1 (motor speed from tilt) is written step by step
+// following docs/SPEC.md.
 
 #include <Arduino.h>
 #include "config.h"
 
 void setup() {
-  // Найперше: драйвер спить, усі входи в нулі. Так мотори не смикнуться,
-  // поки решта прошивки ще стартує.
+  // First thing: driver asleep, all inputs low. This way the motors don't
+  // twitch while the rest of the firmware is still starting.
   pinMode(PIN_STBY, OUTPUT);
   digitalWrite(PIN_STBY, LOW);
   pinMode(PIN_AIN1, OUTPUT); digitalWrite(PIN_AIN1, LOW);
@@ -16,7 +16,7 @@ void setup() {
   pinMode(PIN_BIN1, OUTPUT); digitalWrite(PIN_BIN1, LOW);
   pinMode(PIN_BIN2, OUTPUT); digitalWrite(PIN_BIN2, LOW);
 
-  // Не чекаємо while (!Serial): без USB прошивка інакше зависла б тут.
+  // No while (!Serial): without USB the firmware would hang here.
   Serial.begin(SERIAL_BAUD);
 }
 

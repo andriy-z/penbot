@@ -87,6 +87,7 @@ pio device monitor      # Serial, 115200
 ```
 penbot/
 ├── README.md
+├── CLAUDE.md         інструкції для Claude Code (код — лише англійською)
 ├── platformio.ini      налаштування збірки
 ├── include/config.h    піни й константи
 ├── src/main.cpp        прошивка
