@@ -2779,6 +2779,16 @@
 	)
 	(wire
 		(pts
+			(xy 133.35 85.09) (xy 139.7 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bda0ccd-d1b4-447b-aa9e-194914d96fae")
+	)
+	(wire
+		(pts
 			(xy 170.18 69.85) (xy 173.99 69.85)
 		)
 		(stroke
@@ -3447,7 +3457,7 @@
 		)
 		(uuid "62501a65-bbd4-46c2-8dce-9e8f35314af5")
 	)
-	(label "MPU_INIT"
+	(label "MPU_INT"
 		(at 179.07 58.42 0)
 		(effects
 			(font
@@ -3527,7 +3537,7 @@
 		)
 		(uuid "8fc35c7e-97ce-45b5-9953-dc8261d22c68")
 	)
-	(label "B01"
+	(label "BO1"
 		(at 163.83 107.95 0)
 		(effects
 			(font
@@ -3537,7 +3547,7 @@
 		)
 		(uuid "a5c8ecbf-4e22-4ccd-b418-43e3675b4de2")
 	)
-	(label "B02"
+	(label "BO2"
 		(at 163.83 110.49 0)
 		(effects
 			(font
@@ -3597,7 +3607,7 @@
 		)
 		(uuid "e90f90f6-f864-4340-a6f8-eda19e3307f8")
 	)
-	(label "B02"
+	(label "BO2"
 		(at 142.24 106.68 0)
 		(effects
 			(font
@@ -4900,6 +4910,84 @@
 			(project "penbot"
 				(path "/0a8f03b3-5070-458d-8361-a791cb4f377b"
 					(reference "#PWR01")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 133.35 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5fde8254-e55b-4a86-aa27-7b97590f4b34")
+		(property "Reference" "#PWR012"
+			(at 133.35 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 133.35 90.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 133.35 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "329c9685-55da-4682-8dce-79de42c632e7")
+		)
+		(instances
+			(project "penbot"
+				(path "/0a8f03b3-5070-458d-8361-a791cb4f377b"
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
