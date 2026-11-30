@@ -1,19 +1,25 @@
-// penbot, stage 1, step 2: tilt angle from the accelerometer, motors off.
+// penbot, stage 1: step-by-step tests. Pick the test with TEST_MODE below.
 //
-// What it does:
-//   1. Wakes the MPU-6050 (our module is an MPU-6500 clone, same registers).
-//   2. For ~1 s averages the angle while the sensor lies still: that pose
-//      becomes zero.
-//   3. Every 10 ms reads the accelerometer and computes the tilt angle phi.
-//   4. Every 100 ms prints the raw and the filtered angle in Serial Plotter
-//      format: "angle:12.3 filt:11.8".
-// Expected: lying flat ~0 deg, on its side ~ +90 / -90 deg, changes smoothly.
+// TEST_MODE 2 - tilt angle, motors off.
+//   Wakes the MPU-6050 (ours is an MPU-6500 clone, same registers), takes
+//   the pose at start as zero, every 100 ms prints "angle:12.3 filt:11.8".
+//   Expected: flat ~0 deg, on its side ~ +90 / -90 deg, changes smoothly.
+//
+// TEST_MODE 3 - motor without the sensor (sensor not needed).
+//   Both driver channels get the same command, so the motor works on
+//   either channel. Program, repeated forever:
+//     forward 30 % 2 s -> stop 2 s -> backward 30 % 2 s -> stop 2 s,
+//     then a slow ramp forward 5, 10, ... 50 %, 1 s each -> stop 2 s.
+//   On the ramp note the smallest % where the motor reliably starts:
+//   that is MIN_DUTY_PCT for step 4.
 
 #include <Arduino.h>
 #include <Wire.h>
 #include "config.h"
 
 // ---------- Settings ----------
+const int   TEST_MODE      = 3;     // 2 = angle, 3 = motor test
+const bool  INVERT_DIRECTION = false;  // true = swap forward and backward
 const char  TILT_AXIS      = 'X';   // tilt around sensor X ('X') or Y ('Y')
 const float FILTER_ALPHA   = 0.2;   // 0..1, smaller = smoother but slower
 const uint32_t LOOP_PERIOD_MS  = 10;   // 100 Hz
@@ -34,13 +40,46 @@ float angleFilt   = 0;   // filtered angle
 int   i2cErrors   = 0;   // failed reads in a row
 bool  sensorOk    = false;
 
-// Safe start: driver asleep, all inputs low, so the motors never twitch.
+// ---------- Motors ----------
+// PWM: analogWrite() on nRF52 uses the hardware PWM, 8 bit (0..255).
+// Its default frequency is ~31 kHz (16 MHz, up-down counter to 255), above
+// hearing, so the motor doesn't whine and nothing needs to be changed.
+
+// One motor channel of the driver. channel 'A' or 'B',
+// signedDutyPct from -100 (full backward) to +100 (full forward), 0 = stop.
+// Forward: IN1 = PWM, IN2 = 0. Backward: IN1 = 0, IN2 = PWM. Stop: both 0.
+void setMotor(char channel, int signedDutyPct) {
+  int in1 = (channel == 'A') ? PIN_AIN1 : PIN_BIN1;
+  int in2 = (channel == 'A') ? PIN_AIN2 : PIN_BIN2;
+
+  signedDutyPct = constrain(signedDutyPct, -100, 100);
+  if (INVERT_DIRECTION) signedDutyPct = -signedDutyPct;
+
+  int pwm = abs(signedDutyPct) * 255 / 100;  // percent -> 0..255
+  if (signedDutyPct > 0) {
+    analogWrite(in1, pwm);
+    analogWrite(in2, 0);
+  } else if (signedDutyPct < 0) {
+    analogWrite(in1, 0);
+    analogWrite(in2, pwm);
+  } else {
+    analogWrite(in1, 0);
+    analogWrite(in2, 0);
+  }
+}
+
+// Same command on both channels.
+void setBothMotors(int signedDutyPct) {
+  setMotor('A', signedDutyPct);
+  setMotor('B', signedDutyPct);
+}
+
+// Driver asleep and all inputs low.
+// Note: once a pin is used by analogWrite(), digitalWrite() no longer
+// controls it, so the inputs are set to 0 through analogWrite() as well.
 void stopMotors() {
-  pinMode(PIN_STBY, OUTPUT); digitalWrite(PIN_STBY, LOW);
-  pinMode(PIN_AIN1, OUTPUT); digitalWrite(PIN_AIN1, LOW);
-  pinMode(PIN_AIN2, OUTPUT); digitalWrite(PIN_AIN2, LOW);
-  pinMode(PIN_BIN1, OUTPUT); digitalWrite(PIN_BIN1, LOW);
-  pinMode(PIN_BIN2, OUTPUT); digitalWrite(PIN_BIN2, LOW);
+  digitalWrite(PIN_STBY, LOW);
+  setBothMotors(0);
 }
 
 // Write one byte into a sensor register. Returns true on success.
@@ -139,16 +178,45 @@ bool startSensor() {
   return mpuInit() && calibrateZero();
 }
 
-void setup() {
-  stopMotors();               // first thing, before anything else
-  Serial.begin(SERIAL_BAUD);  // no while (!Serial): don't hang without USB
-  delay(1500);                // a moment to open the monitor and see the start messages
-  Wire.begin();               // SDA = D4, SCL = D5 on XIAO
-  Wire.setClock(400000);      // fast I2C, 400 kHz
-  sensorOk = startSensor();
+// ---------- TEST_MODE 3: motor program ----------
+struct MotorStep {
+  int dutyPct;          // -100..100
+  uint32_t durationMs;
+};
+
+const MotorStep MOTOR_PROGRAM[] = {
+  { 30, 2000}, {0, 2000}, {-30, 2000}, {0, 2000},   // both directions
+  {  5, 1000}, {10, 1000}, {15, 1000}, {20, 1000},  // ramp: find MIN_DUTY_PCT
+  { 25, 1000}, {30, 1000}, {35, 1000}, {40, 1000},
+  { 45, 1000}, {50, 1000}, {0, 2000},
+};
+const int MOTOR_PROGRAM_LEN = sizeof(MOTOR_PROGRAM) / sizeof(MOTOR_PROGRAM[0]);
+
+void motorTestLoop() {
+  static int step = -1;          // -1 = not started yet
+  static uint32_t stepStart = 0;
+  uint32_t now = millis();
+
+  if (step >= 0 && now - stepStart < MOTOR_PROGRAM[step].durationMs) return;
+
+  // Time for the next step (after the last one start again from the first).
+  step = (step + 1) % MOTOR_PROGRAM_LEN;
+  stepStart = now;
+
+  int duty = MOTOR_PROGRAM[step].dutyPct;
+  setBothMotors(duty);
+
+  Serial.print("motor: ");
+  if (duty > 0) Serial.print('+');
+  Serial.print(duty);
+  Serial.print(" %  ");
+  if (duty > 0)      Serial.println("forward");
+  else if (duty < 0) Serial.println("backward");
+  else               Serial.println("stop");
 }
 
-void loop() {
+// ---------- TEST_MODE 2: angle ----------
+void angleTestLoop() {
   static uint32_t lastLoop = 0;
   static uint32_t lastPrint = 0;
   static uint32_t lastRetry = 0;
@@ -195,4 +263,28 @@ void loop() {
     Serial.print(" filt:");
     Serial.println(angleFilt, 1);
   }
+}
+
+// ---------- Start ----------
+void setup() {
+  // First thing, before anything else: driver asleep, inputs low.
+  pinMode(PIN_STBY, OUTPUT);
+  stopMotors();
+
+  Serial.begin(SERIAL_BAUD);  // no while (!Serial): don't hang without USB
+  delay(1500);                // a moment to open the monitor and see the start messages
+
+  if (TEST_MODE == 3) {
+    Serial.println("TEST_MODE 3: motor test, sensor not used");
+    digitalWrite(PIN_STBY, HIGH);  // wake the driver
+  } else {
+    Wire.begin();               // SDA = D4, SCL = D5 on XIAO
+    Wire.setClock(400000);      // fast I2C, 400 kHz
+    sensorOk = startSensor();
+  }
+}
+
+void loop() {
+  if (TEST_MODE == 3) motorTestLoop();
+  else                angleTestLoop();
 }
