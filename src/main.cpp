@@ -102,22 +102,35 @@ float computeAngle(int16_t ax, int16_t ay, int16_t az) {
   return radians * 180.0 / PI;
 }
 
-// Sensor must lie still: average the angle for ~1 s and use it as zero.
-// Returns false if reading failed.
+// Keep an angle inside -180..+180 deg. Example: -336 is the same as +24.
+float wrapAngle(float deg) {
+  while (deg > 180)   deg -= 360;
+  while (deg <= -180) deg += 360;
+  return deg;
+}
+
+// Sensor must lie still: for ~1 s average the raw accelerometer values and
+// use the angle of that average as zero. (Averaging the raw values, not the
+// angles, works in any pose: angles near 180 would average +179 and -179
+// into a wrong 0.) Returns false if reading failed.
 bool calibrateZero() {
   Serial.println("Calibrating zero, keep the sensor still...");
-  float sum = 0;
+  long sumX = 0, sumY = 0, sumZ = 0;
   for (int i = 0; i < CALIB_SAMPLES; i++) {
     int16_t ax, ay, az;
     if (!mpuReadAccel(ax, ay, az)) return false;
-    sum += computeAngle(ax, ay, az);
+    sumX += ax; sumY += ay; sumZ += az;
     delay(LOOP_PERIOD_MS);
   }
-  angleOffset = sum / CALIB_SAMPLES;
+  angleOffset = computeAngle(sumX / CALIB_SAMPLES, sumY / CALIB_SAMPLES, sumZ / CALIB_SAMPLES);
   angleFilt = 0;
   Serial.print("Zero offset = ");
   Serial.print(angleOffset, 1);
-  Serial.println(" deg");
+  Serial.print(" deg (raw ax ay az = ");
+  Serial.print(sumX / CALIB_SAMPLES); Serial.print(' ');
+  Serial.print(sumY / CALIB_SAMPLES); Serial.print(' ');
+  Serial.print(sumZ / CALIB_SAMPLES);
+  Serial.println(")");
   return true;
 }
 
@@ -169,9 +182,11 @@ void loop() {
   }
   i2cErrors = 0;
 
-  angle = computeAngle(ax, ay, az) - angleOffset;
+  angle = wrapAngle(computeAngle(ax, ay, az) - angleOffset);
   // Simple low-pass filter: move the filtered value a bit towards the new one.
-  angleFilt = angleFilt + FILTER_ALPHA * (angle - angleFilt);
+  // The difference is wrapped too, so going from +179 to -179 counts as a
+  // 2 deg step, not 358.
+  angleFilt = wrapAngle(angleFilt + FILTER_ALPHA * wrapAngle(angle - angleFilt));
 
   if (now - lastPrint >= PRINT_PERIOD_MS) {
     lastPrint = now;
