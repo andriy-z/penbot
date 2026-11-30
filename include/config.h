@@ -13,5 +13,6 @@
 #define PIN_MPU_INT    D10  // MPU-6050 INT, not used yet
 
 #define MPU_ADDR       0x68 // AD0 tied to GND
+                            // our module answers WHO_AM_I = 0x70 (MPU-6500 clone)
 
 #define SERIAL_BAUD    115200

@@ -64,7 +64,7 @@ void loop() {
     Serial.print(who, HEX);
     // Genuine MPU-6050 answers 0x68; clones often answer something else
     // (0x70, 0x72, 0x98) but usually work the same.
-    Serial.println(who == 0x68 ? "  OK" : "  (not 0x68: probably a clone)");
+    Serial.println(who == 0x68 ? "  OK" : "  (not 0x68: clone, e.g. 0x70 = MPU-6500)");
   }
 
   Serial.println();
