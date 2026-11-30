@@ -13,7 +13,13 @@
 //   On the ramp note the smallest % where the motor reliably starts:
 //   that is MIN_DUTY_PCT for step 4.
 //
-// TEST_MODE 4 - wiring check with a multimeter (sensor not needed).
+// TEST_MODE 4 - full test: motor speed from tilt.
+//   Flat (within the dead zone) the motor stands still. Tilt one way: it
+//   runs forward, the other way: backward. Speed grows with the angle and
+//   reaches maximum at MAX_ANGLE_DEG. Prints "angle:.. filt:.. duty:..".
+//   If the sensor stops answering, the motor stops and the driver sleeps.
+//
+// TEST_MODE 9 - wiring check with a multimeter (sensor not needed).
 //   Driver awake, both channels steady forward 100 % (no PWM), forever.
 //   Expected voltages to GND: STBY ~3.3 V, AIN1/BIN1 ~3.3 V, AIN2/BIN2 0 V,
 //   VM ~5 V, and between AO1 and AO2 (or BO1 and BO2) ~5 V.
@@ -23,7 +29,7 @@
 #include "config.h"
 
 // ---------- Settings ----------
-const int   TEST_MODE      = 4;     // 2 = angle, 3 = motor test, 4 = wiring check
+const int   TEST_MODE      = 4;     // 2 = angle, 3 = motor, 4 = tilt -> motor, 9 = wiring check
 const bool  INVERT_DIRECTION = false;  // true = swap forward and backward
 const char  TILT_AXIS      = 'X';   // tilt around sensor X ('X') or Y ('Y')
 const float FILTER_ALPHA   = 0.2;   // 0..1, smaller = smoother but slower
@@ -31,6 +37,12 @@ const uint32_t LOOP_PERIOD_MS  = 10;   // 100 Hz
 const uint32_t PRINT_PERIOD_MS = 100;  // 10 lines per second
 const int   CALIB_SAMPLES  = 100;   // 100 x 10 ms = ~1 s for zero calibration
 const int   MAX_I2C_ERRORS = 5;     // after this many failed reads in a row: re-init
+
+// Angle -> motor (TEST_MODE 4)
+const float DEAD_ZONE_DEG  = 3;     // below this angle the motor stands still
+const float MAX_ANGLE_DEG  = 45;    // at this angle and above: full speed
+const int   MIN_DUTY_PCT   = 25;    // smallest % where the motor reliably starts (see TEST_MODE 3)
+const int   MAX_DUTY_PCT   = 100;   // full speed
 
 // ---------- MPU-6050 registers ----------
 const uint8_t REG_CONFIG       = 0x1A;  // built-in low-pass filter
@@ -183,6 +195,25 @@ bool startSensor() {
   return mpuInit() && calibrateZero();
 }
 
+// Angle in degrees -> motor command in % (-100..100). Sign = direction.
+//   |angle| < DEAD_ZONE_DEG          -> 0 (ignore noise near zero)
+//   DEAD_ZONE_DEG .. MAX_ANGLE_DEG   -> straight line from MIN_DUTY to MAX_DUTY
+//   |angle| >= MAX_ANGLE_DEG         -> MAX_DUTY
+// Starting from MIN_DUTY, not 0: below it the geared motor only hums.
+int angleToDuty(float angle) {
+  float a = fabs(angle);
+  int duty;
+  if (a < DEAD_ZONE_DEG) {
+    duty = 0;
+  } else if (a >= MAX_ANGLE_DEG) {
+    duty = MAX_DUTY_PCT;
+  } else {
+    float part = (a - DEAD_ZONE_DEG) / (MAX_ANGLE_DEG - DEAD_ZONE_DEG);  // 0..1
+    duty = MIN_DUTY_PCT + (int)(part * (MAX_DUTY_PCT - MIN_DUTY_PCT));
+  }
+  return (angle < 0) ? -duty : duty;
+}
+
 // ---------- TEST_MODE 3: motor program ----------
 struct MotorStep {
   int dutyPct;          // -100..100
@@ -220,7 +251,7 @@ void motorTestLoop() {
   else               Serial.println("stop");
 }
 
-// ---------- TEST_MODE 2: angle ----------
+// ---------- TEST_MODE 2 and 4: angle (and motor) ----------
 void angleTestLoop() {
   static uint32_t lastLoop = 0;
   static uint32_t lastPrint = 0;
@@ -236,6 +267,8 @@ void angleTestLoop() {
       Serial.println("Sensor error, retrying...");
       sensorOk = startSensor();
       i2cErrors = 0;
+      // Wake the driver only after the sensor works and zero is calibrated.
+      if (sensorOk && TEST_MODE == 4) digitalWrite(PIN_STBY, HIGH);
     }
     return;
   }
@@ -261,12 +294,20 @@ void angleTestLoop() {
   // 2 deg step, not 358.
   angleFilt = wrapAngle(angleFilt + FILTER_ALPHA * wrapAngle(angle - angleFilt));
 
+  int duty = 0;
+  if (TEST_MODE == 4) {
+    duty = angleToDuty(angleFilt);  // filtered angle, so motor vibration doesn't shake the speed
+    setBothMotors(duty);
+  }
+
   if (now - lastPrint >= PRINT_PERIOD_MS) {
     lastPrint = now;
     Serial.print("angle:");
     Serial.print(angle, 1);
     Serial.print(" filt:");
-    Serial.println(angleFilt, 1);
+    Serial.print(angleFilt, 1);
+    Serial.print(" duty:");
+    Serial.println(duty);
   }
 }
 
@@ -282,21 +323,23 @@ void setup() {
   if (TEST_MODE == 3) {
     Serial.println("TEST_MODE 3: motor test, sensor not used");
     digitalWrite(PIN_STBY, HIGH);  // wake the driver
-  } else if (TEST_MODE == 4) {
-    Serial.println("TEST_MODE 4: steady forward 100 %, measure the voltages");
+  } else if (TEST_MODE == 9) {
+    Serial.println("TEST_MODE 9: steady forward 100 %, measure the voltages");
     digitalWrite(PIN_STBY, HIGH);  // wake the driver
     setBothMotors(100);
   } else {
     Wire.begin();               // SDA = D4, SCL = D5 on XIAO
     Wire.setClock(400000);      // fast I2C, 400 kHz
     sensorOk = startSensor();
+    // TEST_MODE 4: wake the driver only after the sensor works and zero is calibrated.
+    if (sensorOk && TEST_MODE == 4) digitalWrite(PIN_STBY, HIGH);
   }
 }
 
 void loop() {
   if (TEST_MODE == 3) {
     motorTestLoop();
-  } else if (TEST_MODE == 4) {
+  } else if (TEST_MODE == 9) {
     // Nothing to do, outputs stay as set in setup(). Just say we're alive.
     static uint32_t last = 0;
     if (millis() - last >= 2000) {
