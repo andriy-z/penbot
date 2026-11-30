@@ -1,0 +1,8 @@
+.pio/
+.vscode/
+
+# KiCad: резервні копії, локи, кеш
+hardware/*-backups/
+hardware/~*.lck
+hardware/fp-info-cache
+hardware/*.kicad_prl
