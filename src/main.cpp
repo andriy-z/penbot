@@ -27,21 +27,38 @@ float angleFilt   = 0;   // filtered angle
 
 // ================= Motor =================
 
+// PWM is made by the nRF52840 hardware PWM peripheral. The chip has 4 PWM
+// modules (HwPWM0..HwPWM3), each with 4 channels, and any pin can be
+// connected to any channel. We take module HwPWM0 for the motor.
+//
+// Frequency: the module counts 0 -> PWM_MAX -> 0 (up-down) at 16 MHz, so
+//   f = 16 MHz / (2 * 255) = ~31 kHz, above hearing: the motor doesn't whine.
+// Duty: the output is 1 while the counter is below the written value,
+//   so value 0 = always 0, PWM_MAX = always 1.
+const int PWM_MAX = 255;  // 8 bit resolution
+
+void motorInit() {
+  HwPWM0.addPin(PIN_AIN1);    // connect the pins to channels of the module
+  HwPWM0.addPin(PIN_AIN2);    // (addPin also sets them to output 0)
+  HwPWM0.setResolution(8);    // counter top = 2^8 - 1 = 255
+  HwPWM0.setClockDiv(PWM_PRESCALER_PRESCALER_DIV_1);  // 16 MHz, no divider
+  HwPWM0.begin();             // start the module
+}
+
 // Motor on driver channel A (outputs AO1/AO2). duty from -100 (full
 // backward) to +100 (full forward), 0 = stop.
 // Forward: AIN1 = PWM, AIN2 = 0. Backward: AIN1 = 0, AIN2 = PWM.
-// PWM: analogWrite() 0..255, ~31 kHz on nRF52, so the motor doesn't whine.
 // Channel B is not used: its inputs are held low by the driver itself.
 void setMotor(int duty) {
   if (INVERT_DIRECTION) duty = -duty;
-  int pwm = abs(duty) * 255 / 100;  // percent -> 0..255
+  int pwm = abs(duty) * PWM_MAX / 100;  // percent -> 0..255
 
   if (duty > 0) {
-    analogWrite(PIN_AIN1, pwm);
-    analogWrite(PIN_AIN2, 0);
+    HwPWM0.writePin(PIN_AIN1, pwm);
+    HwPWM0.writePin(PIN_AIN2, 0);
   } else {
-    analogWrite(PIN_AIN1, 0);
-    analogWrite(PIN_AIN2, pwm);  // duty = 0 gives pwm = 0: both inputs low, stop
+    HwPWM0.writePin(PIN_AIN1, 0);
+    HwPWM0.writePin(PIN_AIN2, pwm);  // duty = 0 gives pwm = 0: both inputs low, stop
   }
 }
 
@@ -138,6 +155,7 @@ void setup() {
   // First thing: driver asleep, inputs low, so the motor never twitches.
   pinMode(PIN_STBY, OUTPUT);
   digitalWrite(PIN_STBY, LOW);
+  motorInit();
   setMotor(0);
 
   Serial.begin(SERIAL_BAUD);    // no while (!Serial): don't hang without USB
