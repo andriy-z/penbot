@@ -31,18 +31,19 @@ float angleFilt   = 0;   // filtered angle
 // modules (HwPWM0..HwPWM3), each with 4 channels, and any pin can be
 // connected to any channel. We take module HwPWM0 for the motor.
 //
-// Frequency: the module counts 0 -> PWM_MAX -> 0 (up-down) at 16 MHz, so
-//   f = 16 MHz / (2 * 255) = ~31 kHz, above hearing: the motor doesn't whine.
+// Frequency: the module counts 0 -> PWM_MAX, then starts again from 0
+//   (up mode, set by the core) at 16 MHz, so
+//   f = 16 MHz / 255 = ~63 kHz, above hearing: the motor doesn't whine.
 // Duty: the output is 1 while the counter is below the written value,
 //   so value 0 = always 0, PWM_MAX = always 1.
-// More bits = finer steps but lower frequency (10 bits: ~7.8 kHz, audible).
+// More bits = finer steps but lower frequency (10 bits: ~15.6 kHz, audible).
 const int PWM_BITS = 8;
 const int PWM_MAX  = (1 << PWM_BITS) - 1;  // counter top: 2^8 - 1 = 255
 
 void motorInit() {
   HwPWM0.addPin(PIN_AIN1);    // connect the pins to channels of the module
   HwPWM0.addPin(PIN_AIN2);    // (addPin also sets them to output 0)
-  HwPWM0.setResolution(PWM_BITS);  // counter counts 0 -> PWM_MAX -> 0
+  HwPWM0.setResolution(PWM_BITS);  // counter counts 0 -> PWM_MAX
   HwPWM0.setClockDiv(PWM_PRESCALER_PRESCALER_DIV_1);  // 16 MHz, no divider
   HwPWM0.begin();             // start the module
 }
@@ -90,20 +91,25 @@ bool mpuReadAccel(int16_t &ax, int16_t &ay, int16_t &az) {
   Wire.write(0x3B);             // ACCEL_XOUT_H: first of 6 bytes
   if (Wire.endTransmission(false) != 0) return false;
   if (Wire.requestFrom(MPU_ADDR, 6) != 6) return false;
-  // Each value is two bytes, high byte first.
-  ax = (Wire.read() << 8) | Wire.read();
-  ay = (Wire.read() << 8) | Wire.read();
-  az = (Wire.read() << 8) | Wire.read();
+  // Each value is two bytes, high byte first. Read them into an array
+  // first: in "(read() << 8) | read()" C++ may call the two reads in any order.
+  uint8_t b[6];
+  for (int i = 0; i < 6; i++) b[i] = Wire.read();
+  ax = (b[0] << 8) | b[1];
+  ay = (b[2] << 8) | b[3];
+  az = (b[4] << 8) | b[5];
   return true;
 }
 
 // ================= Angle =================
 
-// Tilt around the sensor X axis, from where gravity points (in the Y-Z
-// plane). Result -180..+180 deg. If the motor doesn't react to the tilt you
-// need, use ax instead of ay (tilt around Y).
+// Tilt around the sensor Y axis, from where gravity points (in the X-Z
+// plane). Result -180..+180 deg. On our mounting the tilt turns the sensor
+// around Y: ax and az change, ay stays near 0. (Around X it would be
+// atan2(ay, az), but with ay ~ 0 that angle jumps by 180 deg when az
+// crosses zero.)
 float computeAngle(int16_t ax, int16_t ay, int16_t az) {
-  return atan2(ay, az) * 180.0 / PI;
+  return atan2(ax, az) * 180.0 / PI;
 }
 
 // Keep an angle inside -180..+180. -336 and +24 are the same pose.
@@ -198,7 +204,13 @@ void loop() {
   // 5. Print every 10th time (10 lines per second).
   if (++count >= 10) {
     count = 0;
-    Serial.print("angle:");
+    Serial.print("ax:");
+    Serial.print(ax);
+    Serial.print(" ay:");
+    Serial.print(ay);
+    Serial.print(" az:");
+    Serial.print(az);
+    Serial.print(" angle:");
     Serial.print(angle, 1);
     Serial.print(" filt:");
     Serial.print(angleFilt, 1);
