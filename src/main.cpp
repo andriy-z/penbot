@@ -35,12 +35,14 @@ float angleFilt   = 0;   // filtered angle
 //   f = 16 MHz / (2 * 255) = ~31 kHz, above hearing: the motor doesn't whine.
 // Duty: the output is 1 while the counter is below the written value,
 //   so value 0 = always 0, PWM_MAX = always 1.
-const int PWM_MAX = 255;  // 8 bit resolution
+// More bits = finer steps but lower frequency (10 bits: ~7.8 kHz, audible).
+const int PWM_BITS = 8;
+const int PWM_MAX  = (1 << PWM_BITS) - 1;  // counter top: 2^8 - 1 = 255
 
 void motorInit() {
   HwPWM0.addPin(PIN_AIN1);    // connect the pins to channels of the module
   HwPWM0.addPin(PIN_AIN2);    // (addPin also sets them to output 0)
-  HwPWM0.setResolution(8);    // counter top = 2^8 - 1 = 255
+  HwPWM0.setResolution(PWM_BITS);  // counter counts 0 -> PWM_MAX -> 0
   HwPWM0.setClockDiv(PWM_PRESCALER_PRESCALER_DIV_1);  // 16 MHz, no divider
   HwPWM0.begin();             // start the module
 }
