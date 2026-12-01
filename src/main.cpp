@@ -27,30 +27,22 @@ float angleFilt   = 0;   // filtered angle
 
 // ================= Motor =================
 
-// One driver channel ('A' or 'B'). duty from -100 (full backward)
-// to +100 (full forward), 0 = stop.
-// Forward: IN1 = PWM, IN2 = 0. Backward: IN1 = 0, IN2 = PWM.
+// Motor on driver channel A (outputs AO1/AO2). duty from -100 (full
+// backward) to +100 (full forward), 0 = stop.
+// Forward: AIN1 = PWM, AIN2 = 0. Backward: AIN1 = 0, AIN2 = PWM.
 // PWM: analogWrite() 0..255, ~31 kHz on nRF52, so the motor doesn't whine.
-void setMotor(char channel, int duty) {
-  int in1 = (channel == 'A') ? PIN_AIN1 : PIN_BIN1;
-  int in2 = (channel == 'A') ? PIN_AIN2 : PIN_BIN2;
-
+// Channel B is not used: its inputs are held low by the driver itself.
+void setMotor(int duty) {
   if (INVERT_DIRECTION) duty = -duty;
   int pwm = abs(duty) * 255 / 100;  // percent -> 0..255
 
   if (duty > 0) {
-    analogWrite(in1, pwm);
-    analogWrite(in2, 0);
+    analogWrite(PIN_AIN1, pwm);
+    analogWrite(PIN_AIN2, 0);
   } else {
-    analogWrite(in1, 0);
-    analogWrite(in2, pwm);  // duty = 0 gives pwm = 0: both inputs low, stop
+    analogWrite(PIN_AIN1, 0);
+    analogWrite(PIN_AIN2, pwm);  // duty = 0 gives pwm = 0: both inputs low, stop
   }
-}
-
-// Same command on both channels, so the motor works on either of them.
-void setMotors(int duty) {
-  setMotor('A', duty);
-  setMotor('B', duty);
 }
 
 // ================= Sensor =================
@@ -146,7 +138,7 @@ void setup() {
   // First thing: driver asleep, inputs low, so the motor never twitches.
   pinMode(PIN_STBY, OUTPUT);
   digitalWrite(PIN_STBY, LOW);
-  setMotors(0);
+  setMotor(0);
 
   Serial.begin(SERIAL_BAUD);    // no while (!Serial): don't hang without USB
 
@@ -166,7 +158,7 @@ void loop() {
   // 1. Read the sensor. No answer (e.g. a wire fell off): stop the motor.
   int16_t ax, ay, az;
   if (!mpuReadAccel(ax, ay, az)) {
-    setMotors(0);
+    setMotor(0);
     Serial.println("sensor error");
     return;
   }
@@ -181,7 +173,7 @@ void loop() {
 
   // 4. Angle -> motor.
   int duty = angleToDuty(angleFilt);
-  setMotors(duty);
+  setMotor(duty);
 
   // 5. Print every 10th time (10 lines per second).
   if (++count >= 10) {
