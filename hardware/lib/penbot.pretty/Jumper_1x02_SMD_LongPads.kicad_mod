@@ -1,0 +1,67 @@
+(footprint "Jumper_1x02_SMD_LongPads"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Power jumper: 1x2 2.54 mm SMD pin header, long pads fit either leg direction")
+	(property "Reference" "REF**"
+		(at 0 -4.15 0)
+		(layer "F.SilkS")
+		(uuid "1319b931-6537-5913-b310-5d8632ee13c7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Jumper_1x02_SMD_LongPads"
+		(at 0 4.15 0)
+		(layer "F.Fab")
+		(uuid "5337cea1-71c7-5f66-8509-ee6f6c8c340a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -2.54 -1.25)
+		(end 2.54 1.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "4011e838-4d00-5095-801c-8d27f534b9cc")
+	)
+	(fp_rect
+		(start -2.79 -3.15)
+		(end 2.79 3.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "24c1b813-ff54-5228-88b7-c13a22c7fede")
+	)
+	(pad "1" smd roundrect
+		(at -1.27 0)
+		(size 1.6 5.8)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "f2b43457-c718-5b09-b403-73feb1bbedfa")
+	)
+	(pad "2" smd roundrect
+		(at 1.27 0)
+		(size 1.6 5.8)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "12dc3876-9f7f-551d-9e3c-daba206909e2")
+	)
+	(embedded_fonts no)
+)

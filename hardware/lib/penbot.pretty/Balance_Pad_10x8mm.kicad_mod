@@ -1,0 +1,49 @@
+(footprint "Balance_Pad_10x8mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bare copper pad without a net: add solder here to balance the robot")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "aa815472-0815-57a5-9f30-de704cde22d1")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Balance_Pad_10x8mm"
+		(at 0 2 0)
+		(layer "F.Fab")
+		(uuid "19107359-2980-5ce0-843c-536333d72de5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd board_only exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -5 -4)
+		(end 5 4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "14aea1fc-48bc-5a9e-8997-bdea665ef9f5")
+	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 10 8)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.05)
+		(uuid "5be57dee-5aa0-5915-8947-be2233b15415")
+	)
+	(embedded_fonts no)
+)

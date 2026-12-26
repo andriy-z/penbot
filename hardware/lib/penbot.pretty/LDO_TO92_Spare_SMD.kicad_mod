@@ -1,0 +1,117 @@
+(footprint "LDO_TO92_Spare_SMD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Spare place for a TO-92 LDO (MCP1700-3302E): 3 pads for bent legs, flat side of the body towards the G I O marks")
+	(property "Reference" "REF**"
+		(at 0 -2.2 0)
+		(layer "F.SilkS")
+		(uuid "ab72919b-80f0-42a3-b9ed-dae220e389b3")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LDO_TO92_Spare_SMD"
+		(at 0 5 0)
+		(layer "F.Fab")
+		(uuid "b0886cc3-44de-4efa-b8cf-df7341857174")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd exclude_from_pos_files exclude_from_bom)
+	(fp_rect
+		(start -3.15 -1.25)
+		(end 3.15 1.25)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "34bb8b09-3336-433c-8b76-1297fb4d3c80")
+	)
+	(fp_line
+		(start -2.6 2.65)
+		(end 2.6 2.65)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bb769faf-e6dd-42e6-8ec9-e61e72bfdc4e")
+	)
+	(fp_text user "G"
+		(at -2.3 1.85 0)
+		(layer "F.SilkS")
+		(uuid "029256e3-fbcf-4e19-9dd2-e8b6e8cac57e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "I"
+		(at 0 1.85 0)
+		(layer "F.SilkS")
+		(uuid "ad532ea7-b0d2-4106-8b46-97724e8e507a")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "O"
+		(at 2.3 1.85 0)
+		(layer "F.SilkS")
+		(uuid "51f6c73a-e3c6-4b7e-ba1c-eaeb3fe7ff0c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_text user "FLAT"
+		(at 0 3.7 0)
+		(layer "F.SilkS")
+		(uuid "dfa779c9-22c4-42ef-8628-20842e5449de")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.3 0)
+		(size 1.5 2.2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "13b3afe2-27c1-44cc-a9aa-4bc02d1b4955")
+	)
+	(pad "2" smd roundrect
+		(at 0 0)
+		(size 1.5 2.2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "507f7734-8910-4002-bca7-272f3ca348e8")
+	)
+	(pad "3" smd roundrect
+		(at 2.3 0)
+		(size 1.5 2.2)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "bc17985f-ab15-4aec-b993-562c62f32b24")
+	)
+	(embedded_fonts no)
+)
