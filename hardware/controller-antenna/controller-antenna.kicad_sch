@@ -5,11 +5,467 @@
 	(uuid "5b354e9d-2f15-5457-9a61-05e9a2cf194b")
 	(paper "A4")
 	(title_block
-		(title "penbot controller board, lite: no LDO, no charging socket")
-		(date "2026-12-26")
+		(title "penbot controller board, antenna up, optional LDO")
+		(date "2026-12-27")
 		(rev "A")
 	)
 	(lib_symbols
+		(symbol "Regulator_Linear:AP2112K-3.3"
+			(pin_names
+				(offset 0.254)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "U"
+				(at -5.08 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "AP2112K-3.3"
+				(at 0 5.715 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
+				(at 0 8.255 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "linear regulator ldo fixed positive"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SOT?23?5*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AP2112K-3.3_0_1"
+				(rectangle
+					(start -5.08 4.445)
+					(end 5.08 -5.08)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+			)
+			(symbol "AP2112K-3.3_1_1"
+				(pin power_in line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "VIN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at 0 -7.62 90)
+					(length 2.54)
+					(name "GND"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 0 0)
+					(length 2.54)
+					(name "EN"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin no_connect line
+					(at 5.08 0 180)
+					(length 2.54)
+					(hide yes)
+					(name "NC"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_out line
+					(at 7.62 2.54 180)
+					(length 2.54)
+					(name "VOUT"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Jumper:SolderJumper_3_Open"
+			(pin_names
+				(offset 0)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom no)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "JP"
+				(at -2.54 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "SolderJumper_3_Open"
+				(at 0 2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 -15.24 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Solder Jumper, 3-pole, open"
+				(at 0 -12.7 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S5.1" "This is a generic symbol, it has fp-filter, but no default footprint"
+				(at 0 -17.78 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property private "KLC_S3.3" "Graphical-Symbol: thickness is 6mm, fill is background"
+				(at 0 -20.32 0)
+				(show_name yes)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "Solder Jumper SPDT"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "SolderJumper*Open*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Open_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.016 1.016) (xy -1.016 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.016 -1.016)
+					(mid -2.0276 0)
+					(end -1.016 1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start -0.508 1.016)
+					(end 0.508 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -1.27) (xy 0 -1.016)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.016 1.016)
+					(mid 2.0276 0)
+					(end 1.016 -1.016)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.016 1.016) (xy 1.016 -1.016)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 0) (xy 2.032 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "SolderJumper_3_Open_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 2.54)
+					(name "C"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 2.54)
+					(name "B"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x03"
 			(pin_names
 				(offset 1.016)
@@ -2779,7 +3235,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "penbot:Battery_Wire_Pads_Side_By_Side"
+		(property "Footprint" "penbot:Battery_Wire_Holes_1x02"
 			(at 22.86 30.48 0)
 			(hide yes)
 			(show_name no)
@@ -2819,7 +3275,7 @@
 			(uuid "8da942d3-5e76-582e-9d7e-246400bcaf87")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "BT1")
 					(unit 1)
@@ -2945,7 +3401,7 @@
 			(uuid "6ddf9134-487b-57b8-9a0a-d7aa15488d57")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#FLG01")
 					(unit 1)
@@ -3033,7 +3489,7 @@
 			(uuid "42ff11ad-452d-5a3b-9796-49fb3125a6a4")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR01")
 					(unit 1)
@@ -3086,7 +3542,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "penbot:Jumper_1x02_SMD_LongPads"
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
 			(at 71.12 25.4 90)
 			(hide yes)
 			(show_name no)
@@ -3126,7 +3582,7 @@
 			(uuid "69af0271-b5d9-53b4-bad3-e54a47acdae1")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "JP1")
 					(unit 1)
@@ -3235,7 +3691,7 @@
 			(uuid "74375828-35e3-5a57-85a4-7f13421fe7e0")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#FLG02")
 					(unit 1)
@@ -3319,7 +3775,7 @@
 			(uuid "0b758ec0-324b-5c42-ac7e-8edf93a11abe")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "J9")
 					(unit 1)
@@ -3407,7 +3863,7 @@
 			(uuid "3c6d2f07-6b06-5690-b11e-ae61a9c1baa1")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#FLG03")
 					(unit 1)
@@ -3484,7 +3940,7 @@
 			(uuid "4254671c-e096-51f1-9a1d-09a7694a4746")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR04")
 					(unit 1)
@@ -3504,7 +3960,7 @@
 		)
 		(uuid "8c692c77-ae56-563c-add2-c5c98677b2fc")
 	)
-	(text "3.3 V for sensors, from XIAO"
+	(text "3.3 V for sensors: LDO or XIAO 3V3 pin"
 		(exclude_from_sim no)
 		(at 120.65 13.97 0)
 		(effects
@@ -3516,20 +3972,9 @@
 		)
 		(uuid "9c529988-6898-59ad-a273-0e955f754d84")
 	)
-	(wire
-		(pts
-			(xy 190.5 30.48)
-			(xy 220.98 30.48)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "26737ca5-47ae-5c63-b5dd-3485d3f79a69")
-	)
 	(symbol
 		(lib_id "Device:C")
-		(at 190.5 34.29 0)
+		(at 200.66 41.91 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3539,7 +3984,7 @@
 		(dnp no)
 		(uuid "c66726ab-0fd8-5731-a732-259ea43cfeba")
 		(property "Reference" "C10"
-			(at 191.77 32.004 0)
+			(at 201.93 39.624 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3550,7 +3995,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 191.77 36.83 0)
+			(at 201.93 44.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3561,7 +4006,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
-			(at 190.5 34.29 0)
+			(at 200.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3572,7 +4017,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 34.29 0)
+			(at 200.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3583,7 +4028,7 @@
 			)
 		)
 		(property "Description" "Unpolarized capacitor"
-			(at 190.5 34.29 0)
+			(at 200.66 41.91 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3600,7 +4045,7 @@
 			(uuid "2d59e136-5d70-52d8-9272-be0648ce4e65")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "C10")
 					(unit 1)
@@ -3610,7 +4055,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 190.5 38.1 0)
+		(at 200.66 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3620,7 +4065,7 @@
 		(dnp no)
 		(uuid "a3fd04a7-84e0-5a38-814e-5c6e451c7a6d")
 		(property "Reference" "#PWR07"
-			(at 190.5 38.1 0)
+			(at 200.66 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3631,7 +4076,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 190.5 42.164 0)
+			(at 200.66 49.784 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3641,7 +4086,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 190.5 38.1 0)
+			(at 200.66 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3652,7 +4097,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 190.5 38.1 0)
+			(at 200.66 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3663,7 +4108,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 190.5 38.1 0)
+			(at 200.66 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3677,7 +4122,7 @@
 			(uuid "babd11d5-3e40-5858-998d-c0dd61242069")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR07")
 					(unit 1)
@@ -3686,7 +4131,7 @@
 		)
 	)
 	(label "3V3_SENS"
-		(at 220.98 30.48 180)
+		(at 220.98 38.1 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3828,17 +4273,13 @@
 			(uuid "9e2ecd23-7bbe-5bbe-bc37-d43dd26f1dab")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "U1")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 33.02 93.98)
-		(uuid "c149be89-3440-5381-b57d-64ff8977a0af")
 	)
 	(wire
 		(pts
@@ -3851,7 +4292,7 @@
 		)
 		(uuid "db51746d-9490-52fc-8102-887ed4173748")
 	)
-	(label "MPU_INT"
+	(label "AIN2"
 		(at 22.86 88.9 0)
 		(effects
 			(font
@@ -3872,7 +4313,7 @@
 		)
 		(uuid "87215219-5517-52b4-b53b-a49dd7cae85e")
 	)
-	(label "TOF_INT"
+	(label "AIN1"
 		(at 22.86 91.44 0)
 		(effects
 			(font
@@ -4008,17 +4449,13 @@
 			(uuid "9a15db23-541a-5920-a5c9-493ef1577786")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR08")
 					(unit 1)
 				)
 			)
 		)
-	)
-	(no_connect
-		(at 33.02 104.14)
-		(uuid "7bf77a16-5e09-5c49-9138-9511f1bc85fc")
 	)
 	(wire
 		(pts
@@ -4043,27 +4480,6 @@
 	)
 	(wire
 		(pts
-			(xy 58.42 99.06)
-			(xy 68.58 99.06)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f84d55ad-7a29-56a0-a1e9-023024a47933")
-	)
-	(label "BIN1"
-		(at 68.58 99.06 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "af217b3b-e0b2-5397-bbff-8d392fd03abc")
-	)
-	(wire
-		(pts
 			(xy 58.42 101.6)
 			(xy 68.58 101.6)
 		)
@@ -4073,7 +4489,7 @@
 		)
 		(uuid "22549726-50ef-5b73-bf2d-afbce35602c0")
 	)
-	(label "STBY"
+	(label "TOF_INT"
 		(at 68.58 101.6 180)
 		(effects
 			(font
@@ -4094,7 +4510,7 @@
 		)
 		(uuid "5f6301e2-47ea-5a01-b8a5-0a330a9ede59")
 	)
-	(label "AIN2"
+	(label "MPU_INT"
 		(at 68.58 104.14 180)
 		(effects
 			(font
@@ -4254,7 +4670,7 @@
 			(uuid "c658f2e1-a220-540a-a995-6d12bdd00d81")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "U2")
 					(unit 1)
@@ -4356,7 +4772,7 @@
 			(uuid "e3df9a38-661b-5a56-91ce-9b6660fec8e2")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "R4")
 					(unit 1)
@@ -4433,7 +4849,7 @@
 			(uuid "39bb61ad-bab8-5dbe-a2d3-15fc80545e3d")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR09")
 					(unit 1)
@@ -4647,7 +5063,7 @@
 			(uuid "e602d2ee-dbd7-5c91-a0ce-e0fa24fdffe1")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "C1")
 					(unit 1)
@@ -4724,7 +5140,7 @@
 			(uuid "1938edd1-e2d5-555d-94b8-e88b64722740")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR10")
 					(unit 1)
@@ -4829,7 +5245,7 @@
 			(uuid "36645a62-98bc-5a2f-9dea-dead69a9fe3c")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR11")
 					(unit 1)
@@ -4944,7 +5360,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "45a32318-3e5c-5a4e-b642-06ccbfdee9df")
-		(property "Reference" "J3"
+		(property "Reference" "J2"
 			(at 170.688 99.314 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4955,7 +5371,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MOTOR R"
+		(property "Value" "MOTOR L"
 			(at 170.688 101.346 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4966,7 +5382,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A-1_1x02_P2.50mm_Horizontal"
+		(property "Footprint" "penbot:Motor_Wire_Pads_1x02"
 			(at 167.64 99.06 0)
 			(hide yes)
 			(show_name no)
@@ -5006,9 +5422,9 @@
 			(uuid "a1e0d824-56fa-5f7b-85f5-a9ee5cb65316")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
-					(reference "J3")
+					(reference "J2")
 					(unit 1)
 				)
 			)
@@ -5026,7 +5442,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d2fbefe8-c910-5443-831c-5a0d69f19fec")
-		(property "Reference" "J2"
+		(property "Reference" "J3"
 			(at 170.688 91.694 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5037,7 +5453,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MOTOR L"
+		(property "Value" "MOTOR R"
 			(at 170.688 93.726 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5048,7 +5464,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_S2B-XH-A-1_1x02_P2.50mm_Horizontal"
+		(property "Footprint" "penbot:Motor_Wire_Pads_1x02"
 			(at 167.64 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5088,9 +5504,9 @@
 			(uuid "69c5a0d4-c01d-5209-99a0-67930370c4ab")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
-					(reference "J2")
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -5216,7 +5632,7 @@
 			(uuid "c7d91241-cb8d-529e-ad69-93f15110d629")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "J6")
 					(unit 1)
@@ -5325,7 +5741,7 @@
 			(uuid "46a455e8-eda5-5f26-92dd-17ba3354cf55")
 		)
 		(instances
-			(project "controller-lite"
+			(project "controller-antenna"
 				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
 					(reference "#PWR13")
 					(unit 1)
@@ -5440,7 +5856,7 @@
 		)
 		(uuid "9b7c20ac-7539-524d-9e80-3ff7d213d150")
 	)
-	(text "1. JP1 fitted = robot on, removed = robot off. All robot current flows through JP1 (1 A max).\n2. The battery is soldered to BT1. There is no reverse polarity protection:\n   solder with JP1 removed and check + and - with a multimeter before fitting it.\n3. Charging: only through XIAO USB, with JP1 fitted.\n4. No I2C pull-ups here: they are on the sensor modules.\n5. D6 is free. The other pins are the same as on the main controller board, so the firmware is the same."
+	(text "1. JP1 fitted = robot on, removed = robot off. All robot current flows through JP1 (1 A max).\n2. The battery is soldered to BT1. There is no reverse polarity protection:\n   solder with JP1 removed and check + and - with a multimeter before fitting it.\n3. Charging: 1S LiPo charger in J1 with JP1 removed (J1 pin 1 is +, check the plug first),\n   or XIAO USB with JP1 fitted. Never both at once.\n4. No I2C pull-ups here: they are on the sensor modules.\n5. The pin map differs from the archived main board: the firmware needs its own pin table.\n6. Channel A drives the RIGHT motor, channel B the LEFT one. Motor wires are soldered to J2 and J3.\n7. I2C stays on D4 and D5. D9 = SENS_EN. D6 is spare, on the J10 pads (digital only, no ADC).\n8. JP2 selects the sensor supply. Never bridge all three pads: two regulators would fight."
 		(exclude_from_sim no)
 		(at 13.97 138.43 0)
 		(effects
@@ -5473,7 +5889,7 @@
 		)
 		(uuid "38fcaf8d-0ab6-40d5-8843-8ecb65d08ac5")
 	)
-	(label "AIN1"
+	(label "BIN1"
 		(at 22.86 96.52 0)
 		(effects
 			(font
@@ -5494,7 +5910,7 @@
 		)
 		(uuid "97dbf554-4ed6-4313-905e-ec434978f710")
 	)
-	(label "3V3_SENS"
+	(label "XIAO_3V3"
 		(at 68.58 93.98 180)
 		(effects
 			(font
@@ -5504,9 +5920,9 @@
 		)
 		(uuid "5d0ed8b3-c680-4a77-9dcf-249a1813e90b")
 	)
-	(text "The XIAO 3V3 pin feeds the sensors.\nThey are always on while XIAO has power."
+	(text "JP2: solder the middle pad to ONE side only.\n1-2 = LDO (fit C5 and U8), D9 (SENS_EN) turns the sensors on.\n         U10 is a spare for U8: fit only one. With U10 the sensors are always on.\n2-3 = XIAO 3V3 pin, always on."
 		(exclude_from_sim no)
-		(at 121.92 24.13 0)
+		(at 121.92 49.53 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5514,6 +5930,1244 @@
 			(justify left top)
 		)
 		(uuid "42f1035b-119d-4837-96f9-e72ed15e70b5")
+	)
+	(wire
+		(pts
+			(xy 22.86 93.98)
+			(xy 33.02 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f84d55ad-7a29-56a0-a1e9-023024a47933")
+	)
+	(label "STBY"
+		(at 22.86 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "af217b3b-e0b2-5397-bbff-8d392fd03abc")
+	)
+	(wire
+		(pts
+			(xy 58.42 99.06)
+			(xy 68.58 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ccabf6e-4029-47a9-9ac6-75d6b52f8cdb")
+	)
+	(label "SENS_EN"
+		(at 68.58 99.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b6fe5a9a-de8a-44fd-bf11-6474bb715abd")
+	)
+	(symbol
+		(lib_id "Regulator_Linear:AP2112K-3.3")
+		(at 149.86 33.02 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b494a69f-11c2-4562-8f46-c6c1796d0c42")
+		(property "Reference" "U8"
+			(at 144.78 25.146 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "AP2112K-3.3"
+			(at 144.78 27.178 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5_HandSoldering"
+			(at 149.86 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.diodes.com/assets/Datasheets/AP2112.pdf"
+			(at 149.86 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "600mA low dropout linear regulator, with enable pin, 3.8V-6V input voltage range, 3.3V fixed positive output, SOT-23-5"
+			(at 149.86 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df66242e-28b7-40c4-8f25-62f50279c26a")
+		)
+		(pin "2"
+			(uuid "2d811b16-00b2-4040-b8d1-6ff000b295da")
+		)
+		(pin "3"
+			(uuid "efe2f8be-b29c-447a-a4ef-4a35315f9a4c")
+		)
+		(pin "4"
+			(uuid "fee40c89-c2e2-4a5e-84cc-0779c4b36d55")
+		)
+		(pin "5"
+			(uuid "9115140d-42db-4265-b80f-1758cad5b987")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "U8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 127 34.29 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "582339ec-ca85-444d-8b05-c4801354f956")
+		(property "Reference" "C5"
+			(at 128.27 32.004 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 128.27 36.83 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder"
+			(at 127 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 127 34.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "38f3bf08-b01a-4239-ac94-e5a6e12fe1ac")
+		)
+		(pin "2"
+			(uuid "7fdeccde-d0fc-42cc-817e-03692eea2a6c")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "C5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 121.92 30.48)
+			(xy 127 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3389b043-f47e-40f2-b597-beeabb0b72cc")
+	)
+	(wire
+		(pts
+			(xy 127 30.48)
+			(xy 142.24 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "735be79a-c12f-47fa-9e48-50086c43aa90")
+	)
+	(junction
+		(at 127 30.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "724c34db-6639-45e1-a17e-cb3e69359ad3")
+	)
+	(label "VBAT_SW"
+		(at 121.92 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dc36f5b6-05b1-48a0-8aa7-fc0c50ee621d")
+	)
+	(wire
+		(pts
+			(xy 133.35 33.02)
+			(xy 142.24 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dedc2b9a-9357-4867-9e1d-ee18bf28b1a2")
+	)
+	(label "SENS_EN"
+		(at 133.35 33.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "0233095d-3e20-4f3a-876e-d58d7cf1103b")
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 127 38.1 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b1419412-b4b7-4533-8b4f-a080a00379d5")
+		(property "Reference" "#PWR14"
+			(at 127 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 127 42.164 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 127 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 127 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 127 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1f992b5d-0627-4e6e-bd72-f7c30bff4c76")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "#PWR14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 149.86 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "52871234-d528-4cfd-8f8a-1c68df67736b")
+		(property "Reference" "#PWR15"
+			(at 149.86 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 149.86 44.704 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 149.86 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 149.86 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b3758a55-a8e9-4925-8162-c0841491de20")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "#PWR15")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Jumper:SolderJumper_3_Open")
+		(at 175.26 30.48 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a813b03c-ffad-4d5d-9dc8-c39f3cbcdc12")
+		(property "Reference" "JP2"
+			(at 170.18 22.606 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "3V3 SOURCE"
+			(at 170.18 24.638 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Jumper:SolderJumper-3_P1.3mm_Open_RoundedPad1.0x1.5mm"
+			(at 175.26 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 175.26 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Solder Jumper, 3-pole, open"
+			(at 175.26 30.48 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a16d97fb-e879-4b5d-b609-e2f8ce98aa6b")
+		)
+		(pin "2"
+			(uuid "04a307f7-58c6-46c0-8c35-1f3e7560fa83")
+		)
+		(pin "3"
+			(uuid "8a2e8c6c-775a-4867-baac-f8e8276f762a")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "JP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 157.48 30.48)
+			(xy 170.18 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d51c0680-f0ae-4841-912d-c06963c4fc5b")
+	)
+	(label "LDO_3V3"
+		(at 158.75 30.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b669539d-646e-4117-90a8-5f921dd78876")
+	)
+	(wire
+		(pts
+			(xy 193.04 30.48)
+			(xy 180.34 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8042ca41-a359-473f-953b-2683d7d4be6c")
+	)
+	(label "XIAO_3V3"
+		(at 193.04 30.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "5e0fd648-924d-48cd-ba4e-f06319c7220d")
+	)
+	(wire
+		(pts
+			(xy 175.26 34.29)
+			(xy 175.26 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "46867a24-8c92-4b3c-a4c3-3b4f42a86ac8")
+	)
+	(wire
+		(pts
+			(xy 175.26 38.1)
+			(xy 200.66 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2dba235-9e17-4d86-969b-fe361d06f656")
+	)
+	(wire
+		(pts
+			(xy 200.66 38.1)
+			(xy 220.98 38.1)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02612562-4fd0-4fd1-9a00-4fbd6ea2f71a")
+	)
+	(junction
+		(at 200.66 38.1)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9c52f55a-f3c4-48ab-bbcd-4c1bef7a1323")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x02")
+		(at 22.86 43.18 0)
+		(mirror y)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8deda660-5d91-4255-863b-b5b843a908ee")
+		(property "Reference" "J1"
+			(at 17.78 37.592 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "CHARGE"
+			(at 17.78 39.624 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical"
+			(at 22.86 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 22.86 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 22.86 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "acfe92f1-808e-4d88-b573-ef75c4809222")
+		)
+		(pin "2"
+			(uuid "2b28f18b-e868-4148-8904-766ec6dda09d")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "J1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 30.48 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "0d325d5d-f91a-4c11-865c-d50d41def7a3")
+		(property "Reference" "#PWR02"
+			(at 30.48 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 30.48 49.784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 30.48 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 30.48 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3483feb3-0d6b-4409-9b58-75df64d373ae")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 27.94 43.18)
+			(xy 35.56 43.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0c4293d5-e049-4e5b-8c89-41bbfc393054")
+	)
+	(wire
+		(pts
+			(xy 35.56 43.18)
+			(xy 35.56 30.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9f4f909-89fe-4f54-9fa1-13f4a14af552")
+	)
+	(junction
+		(at 35.56 30.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "21ded75e-64b1-4b09-b679-0343a36b3d7f")
+	)
+	(wire
+		(pts
+			(xy 27.94 45.72)
+			(xy 30.48 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3b8b265b-77b3-4eb1-b3ad-57c2e3f27a50")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 236.22 50.8 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp yes)
+		(uuid "88c4545e-0db5-487c-ba60-ec17f4686bf2")
+		(property "Reference" "U10"
+			(at 228.6 43.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "MCP1700-3302E"
+			(at 228.6 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "penbot:LDO_TO92_Spare_SMD"
+			(at 236.22 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 236.22 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 236.22 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2665f097-ea9a-4e0b-87fe-e19ca513d4e9")
+		)
+		(pin "2"
+			(uuid "dc700ff9-68b8-4236-a160-719a27a24dc7")
+		)
+		(pin "3"
+			(uuid "95d28279-3e06-4917-a87b-53ff2c1b2518")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 210.82 48.26 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "8849167e-969d-42e6-a206-8bdc53ba1efc")
+		(property "Reference" "#PWR16"
+			(at 210.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 210.82 52.324 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 210.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 210.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 210.82 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "30181f94-0d5e-4764-b7e4-bfaead838738")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "#PWR16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 210.82 48.26)
+			(xy 231.14 48.26)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fec829e-a4cf-4268-988d-545f8aebb727")
+	)
+	(wire
+		(pts
+			(xy 218.44 50.8)
+			(xy 231.14 50.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "01161112-d1a4-454b-967d-e346a1ab0a78")
+	)
+	(label "VBAT_SW"
+		(at 218.44 50.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "662785d4-4a6b-43de-8386-8e9e81596734")
+	)
+	(wire
+		(pts
+			(xy 218.44 53.34)
+			(xy 231.14 53.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8bcd28a-8417-4570-b57e-36fdf424f779")
+	)
+	(label "LDO_3V3"
+		(at 218.44 53.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3cf30f5b-fad4-4c92-b3e3-fb1ae47c7512")
+	)
+	(symbol
+		(lib_id "Connector_Generic:Conn_01x03")
+		(at 66.04 73.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "c5489169-0a3f-4ad8-9540-a86042717f9e")
+		(property "Reference" "J10"
+			(at 68.58 72.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "SPARE D6"
+			(at 68.58 74.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "penbot:Spare_Pads_1x03_SMD"
+			(at 66.04 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 66.04 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Spare pads for wires: 3V3, D6, GND"
+			(at 66.04 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1eae1d6b-28ad-4044-b708-382dbc1efb92")
+		)
+		(pin "2"
+			(uuid "78f650ff-88e1-4392-b45d-ff9f714252aa")
+		)
+		(pin "3"
+			(uuid "c67b6483-9f29-4862-96d7-e384ef4bb7ee")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "J10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 58.42 76.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e9e14ecb-4a87-4262-b627-b01df7cd07da")
+		(property "Reference" "#PWR17"
+			(at 58.42 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 58.42 80.264 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 58.42 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 58.42 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 58.42 76.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c535c805-da68-49e9-b874-7454b13875c2")
+		)
+		(instances
+			(project "controller-antenna"
+				(path "/5b354e9d-2f15-5457-9a61-05e9a2cf194b"
+					(reference "#PWR17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 48.26 71.12)
+			(xy 60.96 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85b3d206-977b-4b76-811d-e9095f928ef8")
+	)
+	(label "XIAO_3V3"
+		(at 48.26 71.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6aeeafe2-fec7-47d4-b286-fcf9960d4b39")
+	)
+	(wire
+		(pts
+			(xy 48.26 73.66)
+			(xy 60.96 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f842e469-88b1-418f-8088-ee092e2d4a5e")
+	)
+	(label "D6"
+		(at 48.26 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8564b43-d445-4596-9c99-46dd2a72be5f")
+	)
+	(wire
+		(pts
+			(xy 58.42 76.2)
+			(xy 60.96 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2c24e6e4-0b02-41f8-b1ef-f3212fb044c4")
+	)
+	(wire
+		(pts
+			(xy 22.86 104.14)
+			(xy 33.02 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "329ab9f5-7b78-491a-a5a4-f5bd9959eca1")
+	)
+	(label "D6"
+		(at 22.86 104.14 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "052ff505-848c-4eb6-8b95-80f547d656e3")
 	)
 	(sheet_instances
 		(path "/"

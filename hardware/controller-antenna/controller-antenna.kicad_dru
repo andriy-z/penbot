@@ -5,8 +5,3 @@
 (rule "Plated pad annular ring"
 	(condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole'")
 	(constraint annular_width (min 0.25mm)))
-
-# R4 lies under the driver module on purpose: the module stands on pin headers.
-(rule "R4 under the driver module"
-	(condition "A.Reference == 'R4' && B.Reference == 'U2'")
-	(constraint courtyard_clearance (min -10mm)))

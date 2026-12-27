@@ -286,7 +286,7 @@
     "pinned_symbol_libs": []
   },
   "meta": {
-    "filename": "controller-lite.kicad_pro",
+    "filename": "controller-antenna.kicad_pro",
     "version": 3
   },
   "net_settings": {
@@ -401,6 +401,14 @@
       {
         "netclass": "Sensor3V3",
         "pattern": "/3V3_SENS"
+      },
+      {
+        "netclass": "Sensor3V3",
+        "pattern": "/XIAO_3V3"
+      },
+      {
+        "netclass": "Sensor3V3",
+        "pattern": "/LDO_3V3"
       }
     ]
   },
@@ -421,8 +429,8 @@
     "legacy_lib_list": [],
     "top_level_sheets": [
       {
-        "filename": "controller-lite.kicad_sch",
-        "name": "controller-lite",
+        "filename": "controller-antenna.kicad_sch",
+        "name": "controller-antenna",
         "uuid": "00000000-0000-0000-0000-000000000000"
       }
     ]
