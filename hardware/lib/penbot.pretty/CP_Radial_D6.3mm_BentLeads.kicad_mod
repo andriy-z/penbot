@@ -1,0 +1,78 @@
+(footprint "CP_Radial_D6.3mm_BentLeads"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Radial electrolytic D6.3 mm, leads bent flat and soldered to SMD pads")
+	(property "Reference" "REF**"
+		(at 0 -4.4 0)
+		(layer "F.SilkS")
+		(uuid "1f3cf107-035d-531b-93d6-44a11619d9c5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CP_Radial_D6.3mm_BentLeads"
+		(at 0 4.4 0)
+		(layer "F.Fab")
+		(uuid "cdfeaac1-9dbe-5e56-9e46-52b057025d8c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -4.7 -3.4)
+		(end 4.7 3.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c3867045-4dda-5a40-be5b-8f92bcd7f8d7")
+	)
+	(fp_circle
+		(center 0 0)
+		(end 3.15 0)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "fa41eef1-ec5d-5f35-984b-ce6daee70249")
+	)
+	(fp_text user "+"
+		(at -4 -1.7 0)
+		(layer "F.SilkS")
+		(uuid "c2bc1048-375b-51bd-ae6c-0349851b3580")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -2.7 0)
+		(size 3.5 1.6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "0a0b5e1b-2a24-5a06-b3f2-2bd64c12dafa")
+	)
+	(pad "2" smd roundrect
+		(at 2.7 0)
+		(size 3.5 1.6)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "3aee823b-df22-544c-bc57-5c96313c39bb")
+	)
+	(embedded_fonts no)
+)

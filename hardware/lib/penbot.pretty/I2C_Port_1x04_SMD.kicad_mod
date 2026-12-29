@@ -1,0 +1,199 @@
+(footprint "I2C_Port_1x04_SMD"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "I2C port: 4 SMD pads for a flat sensor module or a pin header, 3.3 V only. Origin: middle of the pads")
+	(property "Reference" "REF**"
+		(at 0 7.3 0)
+		(layer "F.SilkS")
+		(uuid "c9571033-254b-5b5e-a7e3-09a2bc31e771")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "I2C_Port_1x04_SMD"
+		(at 0 9.3 0)
+		(layer "F.Fab")
+		(uuid "658c90fc-d68a-5d58-982e-35a4d95045a4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_rect
+		(start -5.15 -0.45)
+		(end 5.15 12.45)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "83cf2afd-9dab-5bc4-9f4e-32b061327d2a")
+	)
+	(fp_rect
+		(start -5.4 -2.3)
+		(end 5.4 12.7)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "ab76bb85-d8bc-557c-b8e9-97345c7524e4")
+	)
+	(fp_line
+		(start -5.15 2.6)
+		(end -5.15 12.45)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "cf6f78b4-90f5-5b13-800b-04b57154c3fd")
+	)
+	(fp_line
+		(start -5.15 12.45)
+		(end 5.15 12.45)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "44fb3d3f-0f5a-598c-9140-08e3352d4f2f")
+	)
+	(fp_line
+		(start 5.15 12.45)
+		(end 5.15 2.6)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "1ed520c1-e783-52a4-9779-5cc906ad05a4")
+	)
+	(fp_text user "VIN"
+		(at 3.81 -3.9 90)
+		(layer "F.SilkS")
+		(uuid "91b46689-1ed8-56a6-9d20-45126329d9cb")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center 3.81 1.05)
+		(end 4.31 1.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "c3816987-82f3-5887-bd1e-da3d4bdd1ff8")
+	)
+	(fp_text user "GND"
+		(at 1.27 -3.9 90)
+		(layer "F.SilkS")
+		(uuid "9963ab6d-6921-5e91-a816-f714301f40f5")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center 1.27 1.05)
+		(end 1.77 1.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "7c04a432-57b1-5040-80d5-b252cf0c7586")
+	)
+	(fp_text user "SCL"
+		(at -1.27 -3.9 90)
+		(layer "F.SilkS")
+		(uuid "b35ab68c-eb95-5e66-8817-32f90d01bc62")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center -1.27 1.05)
+		(end -0.77 1.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "e0e79aa1-fa0a-57eb-b9f7-07820cfd0126")
+	)
+	(fp_text user "SDA"
+		(at -3.81 -3.9 90)
+		(layer "F.SilkS")
+		(uuid "10d09632-606b-58fb-89c2-d60bdc882365")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(fp_circle
+		(center -3.81 1.05)
+		(end -3.31 1.05)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b26b6288-407e-5fee-988c-1169cf40cc64")
+	)
+	(pad "1" smd roundrect
+		(at 3.81 0)
+		(size 1.6 4.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "14c003a0-c524-5335-bf6b-d1ce71d4e59b")
+	)
+	(pad "2" smd roundrect
+		(at 1.27 0)
+		(size 1.6 4.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "9328e61a-439c-5323-9713-164fd5ded277")
+	)
+	(pad "3" smd roundrect
+		(at -1.27 0)
+		(size 1.6 4.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "bc34e6bb-bb7d-5fb9-9c8e-7e953393ed50")
+	)
+	(pad "4" smd roundrect
+		(at -3.81 0)
+		(size 1.6 4.1)
+		(layers "F.Cu" "F.Mask")
+		(roundrect_rratio 0.15)
+		(uuid "ef9dbb27-dd11-557f-819c-9e3685a6b254")
+	)
+	(embedded_fonts no)
+)

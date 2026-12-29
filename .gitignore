@@ -2,7 +2,7 @@
 .vscode/
 
 # KiCad: backups, locks, cache
-hardware/*-backups/
-hardware/~*.lck
-hardware/fp-info-cache
-hardware/*.kicad_prl
+hardware/**/*-backups/
+hardware/**/~*.lck
+hardware/**/fp-info-cache
+hardware/**/*.kicad_prl
