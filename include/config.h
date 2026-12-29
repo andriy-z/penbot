@@ -1,18 +1,24 @@
 #pragma once
 
-// XIAO pins of the BREADBOARD. Match the table in docs/SPEC.md.
-// The PCB (hardware/controller-antenna) has a different pin map: docs/PCB.md.
-#define PIN_VBAT_ADC   D0   // not used yet; the PCB measures the battery inside XIAO
-#define PIN_STBY       D2   // driver STBY: 1 = run, 0 = sleep (R4 pulls to 0)
-#define PIN_SDA        D4   // MPU-6050 I2C (Wire uses these pins by itself)
+// XIAO pins. Same map on the ordered PCB (hardware/controller-antenna) and on
+// the sensor breadboard. Match the tables in README.md and docs/PCB.md.
+// The breadboard has only the I2C and INT wires: no driver, no motors.
+#define PIN_AIN2       D0   // right motor, channel A
+#define PIN_AIN1       D1
+#define PIN_STBY       D2   // driver STBY: 1 = run, 0 = sleep
+#define PIN_BIN1       D3   // left motor, channel B
+#define PIN_SDA        D4   // I2C of both sensors (Wire uses these pins by itself)
 #define PIN_SCL        D5
-#define PIN_AIN1       D6   // left motor, channel A
-#define PIN_AIN2       D7
-#define PIN_BIN1       D8   // right motor, channel B
-#define PIN_BIN2       D9
-#define PIN_MPU_INT    D10  // MPU-6050 INT, not used yet
+// D6 is free
+#define PIN_MPU_INT    D7   // output of the sensor: never drive this pin
+#define PIN_TOF_INT    D8   // output of the sensor: never drive this pin
+#define PIN_SENS_EN    D9   // PCB: 1 = sensors powered. Breadboard: not connected
+#define PIN_BIN2       D10  // left motor, channel B
 
-#define MPU_ADDR       0x68 // AD0 tied to GND
-                            // our module answers WHO_AM_I = 0x70 (MPU-6500 clone)
+// I2C addresses (7-bit)
+#define TOF_ADDR       0x29 // VL53L7CX (breadboard) / VL53L8CX (PCB)
+#define MPU_ADDR_LOW   0x68 // GY-521 with AD0 = 0 (PCB)
+#define MPU_ADDR_HIGH  0x69 // GY-521 with AD0 = 1 (breadboard)
 
+#define I2C_CLOCK_HZ   400000
 #define SERIAL_BAUD    115200

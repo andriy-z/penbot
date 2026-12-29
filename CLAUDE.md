@@ -17,8 +17,8 @@ docs/SPEC.md for hardware, pins and stages.
   explanatory comments over "industrial best practice" abstractions.
   Reference project for style: ../co2check (same controller).
 - Pins and constants live in `include/config.h`; keep them in sync with the
-  pin tables in README and docs/SPEC.md. They still describe the breadboard;
-  the PCB pin map is in docs/PCB.md.
+  pin tables in README and docs/PCB.md ("Контролер antenna"). The pin table
+  in docs/SPEC.md is the old stage 1 breadboard, kept as history.
 - Firmware must start safe: STBY = LOW and all driver inputs LOW first.
 - Do not block on `while (!Serial)`.
 
