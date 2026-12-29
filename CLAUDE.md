@@ -17,9 +17,15 @@ docs/SPEC.md for hardware, pins and stages.
   explanatory comments over "industrial best practice" abstractions.
   Reference project for style: ../co2check (same controller).
 - Pins and constants live in `include/config.h`; keep them in sync with the
-  schematic in `hardware/` and the pin table in README/SPEC.
+  pin tables in README and docs/SPEC.md. They still describe the breadboard;
+  the PCB pin map is in docs/PCB.md.
 - Firmware must start safe: STBY = LOW and all driver inputs LOW first.
 - Do not block on `while (!Serial)`.
+
+## Firmware architecture
+
+Read docs/ARCHITECTURE.md (tasks, files, breadboard wiring, next steps) and
+docs/PROTOCOL.md (BLE contract with ../penbot-host) before writing firmware.
 
 ## Build
 
@@ -29,5 +35,5 @@ pio run -t upload       # flash
 pio device monitor      # Serial, 115200
 ```
 
-KiCad project is KiCad 10 (`hardware/penbot.kicad_pro`); edit it there, not
-in the old ../xiaoPCB folder.
+KiCad 10 projects: `hardware/controller-antenna/` (controller) and
+`hardware/sensors/` (sensor board). Read docs/PCB.md before changing them.
