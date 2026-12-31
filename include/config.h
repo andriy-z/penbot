@@ -27,3 +27,8 @@
 // Both values depend on how the sensor is mounted: check by hand.
 #define IMU_ANGLE_SIGN 1    // 1 or -1
 #define IMU_ZERO_DEG   0.0f // sensor angle when the chassis is level
+
+// Distance grid as the robot sees it: zone 0 is top left. How to turn the
+// grid depends on how the sensor is mounted: check by hand.
+#define TOF_FLIP_ROWS  0    // 1 = swap top and bottom
+#define TOF_FLIP_COLS  0    // 1 = swap left and right

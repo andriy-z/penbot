@@ -28,7 +28,7 @@ const float ACCEL_WEIGHT = 0.02;          // together they must give 1
 const uint32_t INT_TIMEOUT_MS = 50;       // normally INT comes every 10 ms
 const int      MAX_BAD_READS  = 5;        // in a row, ~50 ms: sensor is lost
 const uint32_t RETRY_MS       = 1000;     // pause if a restart didn't help
-const int      PRINT_EVERY    = 10;       // 100 samples/s -> 10 lines/s
+const int      PRINT_EVERY    = 50;       // 100 samples/s -> 2 lines/s
 
 // A gyroscope shows a small rotation even when it lies still (the bias).
 // We measure it once after power-on and then subtract it.
@@ -182,7 +182,7 @@ static float updateAngle(float phi, const ImuSample &s, float bias, float dt) {
   return wrapAngle(phi);                  // 181 -> -179
 }
 
-// Print every 10th sample. Only for step 2: later the angle goes to brain.
+// Print every 50th sample. Only for step 2: later the angle goes to brain.
 static void printSometimes(const ImuSample &s, float phi) {
   static int count = 0;
   static uint32_t lastPrintMs = 0;

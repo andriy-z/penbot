@@ -52,3 +52,64 @@ bool i2cReadRegs(uint8_t addr, uint8_t reg, uint8_t *buf, uint8_t count) {
   xSemaphoreGive(busMutex);
   return ok;
 }
+
+// ---------- Big exchanges with 2-byte register numbers ----------
+
+// Wire sends up to 63 bytes at once and silently drops the rest. 2 of them
+// are the register number, so 60 bytes of data is a safe piece.
+const uint32_t PIECE_SIZE = 60;
+
+// One piece, up to PIECE_SIZE bytes.
+static bool writePiece(uint8_t addr, uint16_t reg, const uint8_t *data, uint8_t count) {
+  xSemaphoreTake(busMutex, portMAX_DELAY);
+  bool ok = busIsIdle();
+  if (ok) {
+    Wire.beginTransmission(addr);
+    Wire.write((uint8_t)(reg >> 8));
+    Wire.write((uint8_t)(reg & 0xFF));
+    Wire.write(data, count);
+    ok = (Wire.endTransmission() == 0);
+  }
+  xSemaphoreGive(busMutex);
+  return ok;
+}
+
+// One piece, up to PIECE_SIZE bytes.
+static bool readPiece(uint8_t addr, uint16_t reg, uint8_t *buf, uint8_t count) {
+  xSemaphoreTake(busMutex, portMAX_DELAY);
+  bool ok = busIsIdle();
+  if (ok) {
+    Wire.beginTransmission(addr);
+    Wire.write((uint8_t)(reg >> 8));
+    Wire.write((uint8_t)(reg & 0xFF));
+    ok = (Wire.endTransmission() == 0);
+  }
+  if (ok) {
+    ok = (Wire.requestFrom(addr, count) == count);
+  }
+  if (ok) {
+    for (int i = 0; i < count; i++) buf[i] = Wire.read();
+  }
+  xSemaphoreGive(busMutex);
+  return ok;
+}
+
+bool i2cWriteBig(uint8_t addr, uint16_t reg, const uint8_t *data, uint32_t size) {
+  uint32_t done = 0;
+  while (done < size) {
+    uint32_t count = min(size - done, PIECE_SIZE);
+    if (!writePiece(addr, reg + done, data + done, count)) return false;
+    done += count;
+  }
+  return true;
+}
+
+bool i2cReadBig(uint8_t addr, uint16_t reg, uint8_t *buf, uint32_t size) {
+  uint32_t done = 0;
+  while (done < size) {
+    uint32_t count = min(size - done, PIECE_SIZE);
+    if (!readPiece(addr, reg + done, buf + done, count)) return false;
+    done += count;
+  }
+  return true;
+}

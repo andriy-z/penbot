@@ -1,4 +1,5 @@
-// penbot, step 2 of docs/ARCHITECTURE.md: tilt angle in Serial.
+// penbot, step 3 of docs/ARCHITECTURE.md: tilt angle and distance grid in
+// Serial.
 //
 // main.cpp only starts things. The work is done by tasks in other files.
 
@@ -6,6 +7,7 @@
 #include "config.h"
 #include "i2c_bus.h"
 #include "imu.h"
+#include "tof.h"
 
 // Driver asleep, all its inputs low: the motors can't move.
 void driverOff() {
@@ -31,6 +33,7 @@ void setup() {
   i2cBegin();
   Serial.println("i2c: started");
   imuStart();
+  tofStart();
 }
 
 void loop() {
