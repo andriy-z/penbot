@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 #include "config.h"
-#include "i2c_bus.h"
+#include "bus/i2c_bus.h"
 
 // Sensor registers. They are the same in MPU-6050 and MPU-6500.
 const uint8_t REG_SMPLRT_DIV   = 0x19;

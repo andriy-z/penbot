@@ -5,9 +5,9 @@
 
 #include <Arduino.h>
 #include "config.h"
-#include "i2c_bus.h"
-#include "imu.h"
-#include "tof.h"
+#include "bus/i2c_bus.h"
+#include "imu/imu.h"
+#include "tof/tof.h"
 
 // Driver asleep, all its inputs low: the motors can't move.
 void driverOff() {

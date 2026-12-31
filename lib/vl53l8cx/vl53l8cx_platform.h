@@ -1,7 +1,7 @@
 #pragma once
 
 // Settings of the ST driver and the functions it needs from us.
-// The functions are in src/tof_platform.cpp: they use our shared I2C bus.
+// The functions are in src/tof/tof_platform.cpp: they use our shared I2C bus.
 // The other files in this folder are the ST driver, taken unchanged from the
 // "STM32duino VL53L8CX" 2.1.0 library.
 

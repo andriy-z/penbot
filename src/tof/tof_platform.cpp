@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 #include "config.h"
-#include "i2c_bus.h"
+#include "bus/i2c_bus.h"
 
 #if TOF_MODEL == 7
 #include <platform.h>
