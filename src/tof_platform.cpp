@@ -1,22 +1,30 @@
-// Connects the ST driver (lib/vl53l7cx) to our shared I2C bus.
+// Connects the ST driver (lib/vl53l7cx or lib/vl53l8cx) to our shared I2C bus.
 
 #include <Arduino.h>
-#include <platform.h>
+#include "config.h"
 #include "i2c_bus.h"
 
-uint8_t RdMulti(VL53L7CX_Platform *p, uint16_t reg, uint8_t *values, uint32_t size) {
+#if TOF_MODEL == 7
+#include <platform.h>
+typedef VL53L7CX_Platform Platform;
+#else
+#include <vl53l8cx_platform.h>
+typedef VL53L8CX_Platform Platform;
+#endif
+
+uint8_t RdMulti(Platform *p, uint16_t reg, uint8_t *values, uint32_t size) {
   return i2cReadBig(p->address, reg, values, size) ? 0 : 1;
 }
 
-uint8_t WrMulti(VL53L7CX_Platform *p, uint16_t reg, uint8_t *values, uint32_t size) {
+uint8_t WrMulti(Platform *p, uint16_t reg, uint8_t *values, uint32_t size) {
   return i2cWriteBig(p->address, reg, values, size) ? 0 : 1;
 }
 
-uint8_t RdByte(VL53L7CX_Platform *p, uint16_t reg, uint8_t *value) {
+uint8_t RdByte(Platform *p, uint16_t reg, uint8_t *value) {
   return RdMulti(p, reg, value, 1);
 }
 
-uint8_t WrByte(VL53L7CX_Platform *p, uint16_t reg, uint8_t value) {
+uint8_t WrByte(Platform *p, uint16_t reg, uint8_t value) {
   return WrMulti(p, reg, &value, 1);
 }
 
@@ -33,7 +41,7 @@ void SwapBuffer(uint8_t *buffer, uint16_t size) {
   }
 }
 
-uint8_t WaitMs(VL53L7CX_Platform *, uint32_t ms) {
+uint8_t WaitMs(Platform *, uint32_t ms) {
   delay(ms);   // other tasks work meanwhile
   return 0;
 }

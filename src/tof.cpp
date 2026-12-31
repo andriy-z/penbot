@@ -1,14 +1,13 @@
 #include "tof.h"
 
 #include <Arduino.h>
-#include <vl53l7cx_api.h>
 #include "config.h"
+#include "tof_sensor.h"
 
 const uint8_t  FRAME_HZ       = 15;     // the maximum for 8x8
 const uint32_t INT_TIMEOUT_MS = 300;    // normally INT comes every ~67 ms
 const int      MAX_BAD_READS  = 5;      // in a row: sensor is lost
 const uint32_t RETRY_MS       = 1000;   // pause if a restart didn't help
-const int      TARGETS        = VL53L7CX_NB_TARGET_PER_ZONE;
 const int      PRINT_EVERY    = 8;      // ~2 grids per second
 
 // One zone: the nearest target and the next one behind it.
@@ -20,9 +19,8 @@ struct Zone {
 static TaskHandle_t tofTaskHandle;
 
 // Big buffers: static, so they don't take the stack of the task.
-static VL53L7CX_Configuration sensor;
-static VL53L7CX_ResultsData results;
-static Zone zones[64];
+static TofFrame frame;          // from the sensor
+static Zone zones[TOF_ZONES];   // for the robot
 
 // Runs on every INT pulse, only wakes the task.
 static void onTofInt() {
@@ -31,44 +29,23 @@ static void onTofInt() {
   portYIELD_FROM_ISR(taskWoken);
 }
 
-// Every driver function returns 0 = OK. Prints the step that failed.
-static bool check(uint8_t status, const char *step) {
-  if (status == 0) return true;
-  Serial.print("tof error: ");
-  Serial.print(step);
-  Serial.print(", status = ");
-  Serial.println(status);
-  return false;
-}
-
 static bool setupSensor() {
-  sensor.platform.address = TOF_ADDR;
-
-  uint8_t alive = 0;
-  uint8_t status = vl53l7cx_is_alive(&sensor, &alive);
-  if (status != 0 || !alive) {
-    Serial.println("tof error: sensor not found. Check sensor power, GND and wires");
-    return false;
-  }
+  if (!tofSensorFind()) return false;
 
   // The sensor has no program of its own: send it 84 KB after every power-on.
-  Serial.println("tof: sensor found, loading its firmware, a few seconds");
-  if (!check(vl53l7cx_init(&sensor), "firmware loading")) return false;
+  Serial.println("tof: loading the sensor firmware, a few seconds");
+  if (!tofSensorLoadFirmware()) return false;
   Serial.println("tof: firmware loaded");
 
   ulTaskNotifyTake(pdTRUE, 0);            // forget INT pulses of the loading
 
-  return check(vl53l7cx_set_resolution(&sensor, VL53L7CX_RESOLUTION_8X8), "resolution")
-      && check(vl53l7cx_set_ranging_frequency_hz(&sensor, FRAME_HZ), "frequency")
-      && check(vl53l7cx_set_ranging_mode(&sensor, VL53L7CX_RANGING_MODE_CONTINUOUS), "mode")
-      && check(vl53l7cx_set_target_order(&sensor, VL53L7CX_TARGET_ORDER_CLOSEST), "target order")
-      && check(vl53l7cx_start_ranging(&sensor), "start");
+  return tofSensorStart(FRAME_HZ);
 }
 
 // No INT pulse: find out what is broken, the INT wire or the whole sensor.
 static void checkAndPrintNoInt() {
-  uint8_t ready = 0;
-  if (vl53l7cx_check_data_ready(&sensor, &ready) != 0) {
+  bool ready = false;
+  if (!tofSensorIsReady(ready)) {
     Serial.println("tof error: sensor doesn't answer on I2C");
   } else if (ready) {
     Serial.println("tof error: new data, but no INT pulses. Check the INT wire (D8)");
@@ -77,7 +54,7 @@ static void checkAndPrintNoInt() {
   }
 }
 
-// Sleep until a new frame is ready, then read it into results.
+// Sleep until a new frame is ready, then read it into frame.
 // Returns false (and prints why) if the sensor is lost.
 static bool waitForFrame() {
   for (int i = 0; i < MAX_BAD_READS; i++) {
@@ -86,27 +63,26 @@ static bool waitForFrame() {
       checkAndPrintNoInt();
       return false;
     }
-    if (vl53l7cx_get_ranging_data(&sensor, &results) == 0) return true;
+    if (tofSensorRead(frame)) return true;
   }
   Serial.println("tof error: INT works, but reading fails");
   return false;
 }
 
 // Status 5 and 9 mean a trusted distance, see docs/PROTOCOL.md.
-static bool targetIsValid(int i) {
-  uint8_t status = results.target_status[i];
-  return (status == 5 || status == 9) && results.distance_mm[i] > 0;
+static bool targetIsValid(int zone, int t) {
+  uint8_t status = frame.status[zone][t];
+  return (status == 5 || status == 9) && frame.mm[zone][t] > 0;
 }
 
 // Take the valid targets of one sensor zone, the nearest first.
 static Zone readZone(int sensorZone) {
   Zone z = {0, 0, 0, 0};
-  for (int t = 0; t < TARGETS; t++) {
-    int i = sensorZone * TARGETS + t;
-    if (!targetIsValid(i)) continue;
+  for (int t = 0; t < TOF_TARGETS; t++) {
+    if (!targetIsValid(sensorZone, t)) continue;
 
-    uint16_t d = results.distance_mm[i];
-    uint32_t s = results.signal_per_spad[i];
+    uint16_t d = frame.mm[sensorZone][t];
+    uint32_t s = frame.signal[sensorZone][t];
     if (z.d1 == 0) {              // first valid target
       z.d1 = d;
       z.s1 = s;
@@ -123,7 +99,7 @@ static Zone readZone(int sensorZone) {
   return z;
 }
 
-// results -> zones, turned to the view of the robot: zone 0 is top left.
+// frame -> zones, turned to the view of the robot: zone 0 is top left.
 static void updateZones() {
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {

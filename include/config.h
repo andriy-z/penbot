@@ -16,7 +16,7 @@
 #define PIN_BIN2       D10  // left motor, channel B
 
 // I2C addresses (7-bit)
-#define TOF_ADDR       0x29 // VL53L7CX (breadboard) / VL53L8CX (PCB)
+#define TOF_ADDR       0x29 // the same for both models
 #define MPU_ADDR_LOW   0x68 // GY-521 with AD0 = 0 (PCB)
 #define MPU_ADDR_HIGH  0x69 // GY-521 with AD0 = 1 (breadboard)
 
@@ -28,7 +28,18 @@
 #define IMU_ANGLE_SIGN 1    // 1 or -1
 #define IMU_ZERO_DEG   0.0f // sensor angle when the chassis is level
 
+// Which distance sensor is connected: 7 = VL53L7CX (breadboard),
+// 8 = VL53L8CX (PCB). Only the chosen one gets into the firmware.
+#define TOF_MODEL      7
+
 // Distance grid as the robot sees it: zone 0 is top left. How to turn the
-// grid depends on how the sensor is mounted: check by hand.
+// grid depends on how the sensor is mounted: check by hand for each model.
+#if TOF_MODEL == 7
 #define TOF_FLIP_ROWS  0    // 1 = swap top and bottom
 #define TOF_FLIP_COLS  0    // 1 = swap left and right
+#elif TOF_MODEL == 8
+#define TOF_FLIP_ROWS  0
+#define TOF_FLIP_COLS  0
+#else
+#error "TOF_MODEL must be 7 or 8"
+#endif
