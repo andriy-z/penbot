@@ -22,3 +22,8 @@
 
 #define I2C_CLOCK_HZ   400000
 #define SERIAL_BAUD    115200
+
+// Tilt angle: 0 = chassis level, plus = top of the chassis leans forward.
+// Both values depend on how the sensor is mounted: check by hand.
+#define IMU_ANGLE_SIGN 1    // 1 or -1
+#define IMU_ZERO_DEG   0.0f // sensor angle when the chassis is level
