@@ -2,25 +2,20 @@
 
 #include <Arduino.h>
 #include "config.h"
+#include "brain/events.h"
 #include "tof_sensor.h"
 
 const uint8_t  FRAME_HZ       = 15;     // the maximum for 8x8
 const uint32_t INT_TIMEOUT_MS = 300;    // normally INT comes every ~67 ms
 const int      MAX_BAD_READS  = 5;      // in a row: sensor is lost
 const uint32_t RETRY_MS       = 1000;   // pause if a restart didn't help
-const int      PRINT_EVERY    = 8;      // ~2 grids per second
-
-// One zone: the nearest target and the next one behind it.
-struct Zone {
-  uint16_t d1, d2;    // distance in mm, 0 = no target
-  uint32_t s1, s2;    // signal strength
-};
 
 static TaskHandle_t tofTaskHandle;
+static QueueHandle_t eventQueue;    // where to send grids
 
 // Big buffers: static, so they don't take the stack of the task.
-static TofFrame frame;          // from the sensor
-static Zone zones[TOF_ZONES];   // for the robot
+static TofFrame frame;    // from the sensor
+static Event event;       // for brain
 
 // Runs on every INT pulse, only wakes the task.
 static void onTofInt() {
@@ -83,7 +78,7 @@ static Zone readZone(int sensorZone) {
     if (!targetIsValid(sensorZone, t)) continue;
 
     uint16_t d = frame.mm[sensorZone][t];
-    uint32_t s = frame.signal[sensorZone][t];
+    uint16_t s = min(frame.signal[sensorZone][t], (uint32_t)65535);
     if (z.d1 == 0) {              // first valid target
       z.d1 = d;
       z.s1 = s;
@@ -100,51 +95,18 @@ static Zone readZone(int sensorZone) {
   return z;
 }
 
-// frame -> zones, turned to the view of the robot: zone 0 is top left.
-static void updateZones() {
+// frame -> event, turned to the view of the robot: zone 0 is top left.
+static void sendGrid() {
+  event.type = EVENT_TOF;
+  event.tof.timeMs = millis();
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
       int sensorRow = TOF_FLIP_ROWS ? 7 - row : row;
       int sensorCol = TOF_FLIP_COLS ? 7 - col : col;
-      zones[row * 8 + col] = readZone(sensorRow * 8 + sensorCol);
+      event.tof.zones[row * 8 + col] = readZone(sensorRow * 8 + sensorCol);
     }
   }
-}
-
-// Print every 8th grid. Only for step 3: later the grid goes to brain.
-static void printSometimes() {
-  static int count = 0;
-  static uint32_t lastPrintMs = 0;
-
-  count++;
-  if (count < PRINT_EVERY) return;
-  count = 0;
-
-  uint32_t nowMs = millis();
-  float hz = PRINT_EVERY * 1000.0f / max(nowMs - lastPrintMs, (uint32_t)1);
-  lastPrintMs = nowMs;
-
-  Serial.print("--- tof, mm, hz:");
-  Serial.print(hz, 1);
-  Serial.print(" zone 27: d1:");
-  Serial.print(zones[27].d1);
-  Serial.print(" s1:");
-  Serial.print(zones[27].s1);
-  Serial.print(" d2:");
-  Serial.print(zones[27].d2);
-  Serial.print(" s2:");
-  Serial.println(zones[27].s2);
-
-  for (int row = 0; row < 8; row++) {
-    char line[64];
-    int len = 0;
-    for (int col = 0; col < 8; col++) {
-      uint16_t d = zones[row * 8 + col].d1;
-      if (d > 0) len += snprintf(line + len, sizeof(line) - len, "%5u", d);
-      else       len += snprintf(line + len, sizeof(line) - len, "    -");
-    }
-    Serial.println(line);
-  }
+  xQueueSend(eventQueue, &event, 0);    // 0 = never wait: if full, drop it
 }
 
 // Main loop of the sensor. Returns only when the sensor is lost:
@@ -154,8 +116,7 @@ static bool runSensor() {
   Serial.println("tof: INT and data OK");
 
   while (waitForFrame()) {
-    updateZones();
-    printSometimes();
+    sendGrid();
   }
   return true;
 }
@@ -177,7 +138,8 @@ static void tofTask(void *) {
   }
 }
 
-void tofStart() {
+void tofStart(QueueHandle_t queue) {
+  eventQueue = queue;
   // Stack 1024 words = 4 KB. Priority is lower than imu: the angle is more
   // urgent, and reading a grid takes long.
   xTaskCreate(tofTask, "tof", 1024, NULL, TASK_PRIO_LOW, &tofTaskHandle);

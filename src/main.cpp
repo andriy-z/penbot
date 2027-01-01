@@ -1,13 +1,17 @@
-// penbot, step 3 of docs/ARCHITECTURE.md: tilt angle and distance grid in
-// Serial.
+// penbot, step 4 of docs/ARCHITECTURE.md: brain collects the tilt angle and
+// the distance grid and prints them in Serial.
 //
 // main.cpp only starts things. The work is done by tasks in other files.
 
 #include <Arduino.h>
 #include "config.h"
+#include "brain/brain.h"
+#include "brain/events.h"
 #include "bus/i2c_bus.h"
 #include "imu/imu.h"
 #include "tof/tof.h"
+
+const int EVENT_QUEUE_LENGTH = 8;   // ~0.5 KB each
 
 // Driver asleep, all its inputs low: the motors can't move.
 void driverOff() {
@@ -32,8 +36,12 @@ void setup() {
   Serial.println("penbot: start, motors off");
   i2cBegin();
   Serial.println("i2c: started");
-  imuStart();
-  tofStart();
+
+  // Sensors put events into the queue, brain takes them out.
+  QueueHandle_t eventQueue = xQueueCreate(EVENT_QUEUE_LENGTH, sizeof(Event));
+  imuStart(eventQueue);
+  tofStart(eventQueue);
+  brainStart(eventQueue);
 }
 
 void loop() {

@@ -31,6 +31,7 @@
 // Which distance sensor is connected: 7 = VL53L7CX (breadboard),
 // 8 = VL53L8CX (PCB). Only the chosen one gets into the firmware.
 #define TOF_MODEL      7
+#define TOF_ZONES      64   // 8x8 grid
 
 // Distance grid as the robot sees it: zone 0 is top left. How to turn the
 // grid depends on how the sensor is mounted: check by hand for each model.

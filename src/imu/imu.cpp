@@ -2,6 +2,7 @@
 
 #include <Arduino.h>
 #include "config.h"
+#include "brain/events.h"
 #include "bus/i2c_bus.h"
 
 // Sensor registers. They are the same in MPU-6050 and MPU-6500.
@@ -28,7 +29,6 @@ const float ACCEL_WEIGHT = 0.02;          // together they must give 1
 const uint32_t INT_TIMEOUT_MS = 50;       // normally INT comes every 10 ms
 const int      MAX_BAD_READS  = 5;        // in a row, ~50 ms: sensor is lost
 const uint32_t RETRY_MS       = 1000;     // pause if a restart didn't help
-const int      PRINT_EVERY    = 50;       // 100 samples/s -> 2 lines/s
 
 // A gyroscope shows a small rotation even when it lies still (the bias).
 // We measure it once after power-on and then subtract it.
@@ -41,6 +41,7 @@ struct ImuSample {
 };
 
 static TaskHandle_t imuTaskHandle;
+static QueueHandle_t eventQueue;          // where to send measurements
 
 // Runs on every INT pulse. I2C is too slow for an interrupt handler, so it
 // only wakes the task.
@@ -182,31 +183,12 @@ static float updateAngle(float phi, const ImuSample &s, float bias, float dt) {
   return wrapAngle(phi);                  // 181 -> -179
 }
 
-// Print every 50th sample. Only for step 2: later the angle goes to brain.
-static void printSometimes(const ImuSample &s, float phi) {
-  static int count = 0;
-  static uint32_t lastPrintMs = 0;
-
-  count++;
-  if (count < PRINT_EVERY) return;
-  count = 0;
-
-  uint32_t nowMs = millis();
-  uint32_t passedMs = max(nowMs - lastPrintMs, (uint32_t)1);
-  lastPrintMs = nowMs;
-
-  Serial.print("phi:");
-  Serial.print(phi, 1);
-  Serial.print(" accel:");
-  Serial.print(accelAngle(s), 1);
-  Serial.print(" ax:");
-  Serial.print(s.ax, 2);
-  Serial.print(" ay:");
-  Serial.print(s.ay, 2);
-  Serial.print(" az:");
-  Serial.print(s.az, 2);
-  Serial.print(" hz:");
-  Serial.println(PRINT_EVERY * 1000 / passedMs);
+static void sendAngle(float phi) {
+  static Event event;                     // static: too big for the stack
+  event.type = EVENT_IMU;
+  event.imu.timeMs = millis();
+  event.imu.phi = phi;
+  xQueueSend(eventQueue, &event, 0);      // 0 = never wait: if full, drop it
 }
 
 // Main loop of the sensor. Returns only when the sensor is lost:
@@ -229,7 +211,7 @@ static bool runSensor(uint8_t addr, float bias) {
     lastUs = nowUs;
 
     phi = updateAngle(phi, s, bias, dt);
-    printSometimes(s, phi);
+    sendAngle(phi);
   }
   return true;
 }
@@ -270,7 +252,8 @@ static void imuTask(void *) {
   }
 }
 
-void imuStart() {
+void imuStart(QueueHandle_t queue) {
+  eventQueue = queue;
   // Stack 512 words = 2 KB. Priority is above loop(), below Bluetooth.
   xTaskCreate(imuTask, "imu", 512, NULL, TASK_PRIO_NORMAL, &imuTaskHandle);
 }

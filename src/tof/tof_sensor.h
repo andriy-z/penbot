@@ -5,8 +5,8 @@
 // tof_vl53l8cx.cpp. TOF_MODEL in config.h chooses which file is compiled.
 
 #include <Arduino.h>
+#include "config.h"
 
-const int TOF_ZONES   = 64;   // 8x8
 const int TOF_TARGETS = 2;    // per zone
 
 // One frame as the sensor gives it: not checked and not turned yet.
