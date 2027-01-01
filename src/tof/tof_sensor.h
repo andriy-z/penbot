@@ -10,7 +10,10 @@ const int TOF_ZONES   = 64;   // 8x8
 const int TOF_TARGETS = 2;    // per zone
 
 // One frame as the sensor gives it: not checked and not turned yet.
+// Only the first count[zone] targets are fresh. The rest may hold old numbers
+// from previous frames: don't read them.
 struct TofFrame {
+  uint8_t  count[TOF_ZONES];                 // targets found: 0, 1 or 2
   int16_t  mm[TOF_ZONES][TOF_TARGETS];       // distance
   uint32_t signal[TOF_ZONES][TOF_TARGETS];   // signal strength
   uint8_t  status[TOF_ZONES][TOF_TARGETS];   // 5 and 9 = trusted

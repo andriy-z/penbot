@@ -62,6 +62,9 @@ bool tofSensorRead(TofFrame &frame) {
   if (vl53l7cx_get_ranging_data(&sensor, &results) != 0) return false;
 
   for (int zone = 0; zone < TOF_ZONES; zone++) {
+    // The sensor may find more targets than we have room for.
+    frame.count[zone] = min((int)results.nb_target_detected[zone], TOF_TARGETS);
+
     for (int t = 0; t < TOF_TARGETS; t++) {
       int i = zone * TOF_TARGETS + t;
       frame.mm[zone][t]     = results.distance_mm[i];

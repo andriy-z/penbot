@@ -75,10 +75,11 @@ static bool targetIsValid(int zone, int t) {
   return (status == 5 || status == 9) && frame.mm[zone][t] > 0;
 }
 
-// Take the valid targets of one sensor zone, the nearest first.
+// Take the valid targets of one sensor zone, the nearest first. Only the ones
+// found in this frame: the other cells may hold old numbers.
 static Zone readZone(int sensorZone) {
   Zone z = {0, 0, 0, 0};
-  for (int t = 0; t < TOF_TARGETS; t++) {
+  for (int t = 0; t < frame.count[sensorZone]; t++) {
     if (!targetIsValid(sensorZone, t)) continue;
 
     uint16_t d = frame.mm[sensorZone][t];
