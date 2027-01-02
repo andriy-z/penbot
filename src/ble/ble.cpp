@@ -32,6 +32,8 @@ static bool setupService() {
   frameChar.setProperties(CHR_PROPS_NOTIFY);
   frameChar.setPermission(SECMODE_OPEN, SECMODE_NO_ACCESS);   // no password
   frameChar.setFixedLen(sizeof(Frame));
+  // Text for people, visible in apps like nRF Connect.
+  frameChar.setUserDescriptor("Sensor frame, 240 bytes");
   return frameChar.begin() == ERROR_NONE;
 }
 
