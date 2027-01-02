@@ -1,17 +1,16 @@
-// penbot, step 4 of docs/ARCHITECTURE.md: brain collects the tilt angle and
-// the distance grid and prints them in Serial.
+// penbot, step 4 of docs/ARCHITECTURE.md: the tilt angle and the distance grid
+// go to the PC over Bluetooth and are printed in Serial.
 //
 // main.cpp only starts things. The work is done by tasks in other files.
 
 #include <Arduino.h>
 #include "config.h"
-#include "brain/brain.h"
-#include "brain/events.h"
+#include "ble/ble.h"
 #include "bus/i2c_bus.h"
 #include "imu/imu.h"
+#include "sensor_data.h"
+#include "telemetry/telemetry.h"
 #include "tof/tof.h"
-
-const int EVENT_QUEUE_LENGTH = 8;   // ~0.5 KB each
 
 // Driver asleep, all its inputs low: the motors can't move.
 void driverOff() {
@@ -37,11 +36,15 @@ void setup() {
   i2cBegin();
   Serial.println("i2c: started");
 
-  // Sensors put events into the queue, brain takes them out.
-  QueueHandle_t eventQueue = xQueueCreate(EVENT_QUEUE_LENGTH, sizeof(Event));
-  imuStart(eventQueue);
-  tofStart(eventQueue);
-  brainStart(eventQueue);
+  bleStart();                       // without Bluetooth the rest still works
+
+  // A mailbox is a queue for one element: it holds only the latest data.
+  // Sensors write into the mailboxes, telemetry reads them.
+  QueueHandle_t imuMailbox = xQueueCreate(1, sizeof(ImuData));
+  QueueHandle_t tofMailbox = xQueueCreate(1, sizeof(TofData));
+  imuStart(imuMailbox);
+  tofStart(tofMailbox);
+  telemetryStart(imuMailbox, tofMailbox);
 }
 
 void loop() {

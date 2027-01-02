@@ -2,7 +2,7 @@
 
 #include <Arduino.h>
 #include "config.h"
-#include "brain/events.h"
+#include "sensor_data.h"
 #include "tof_sensor.h"
 
 const uint8_t  FRAME_HZ       = 15;     // the maximum for 8x8
@@ -11,11 +11,11 @@ const int      MAX_BAD_READS  = 5;      // in a row: sensor is lost
 const uint32_t RETRY_MS       = 1000;   // pause if a restart didn't help
 
 static TaskHandle_t tofTaskHandle;
-static QueueHandle_t eventQueue;    // where to send grids
+static QueueHandle_t tofMailbox;    // where to put the latest grid
 
 // Big buffers: static, so they don't take the stack of the task.
 static TofFrame frame;    // from the sensor
-static Event event;       // for brain
+static TofData grid;      // for the mailbox
 
 // Runs on every INT pulse, only wakes the task.
 static void onTofInt() {
@@ -95,18 +95,17 @@ static Zone readZone(int sensorZone) {
   return z;
 }
 
-// frame -> event, turned to the view of the robot: zone 0 is top left.
-static void sendGrid() {
-  event.type = EVENT_TOF;
-  event.tof.timeMs = millis();
+// frame -> grid, turned to the view of the robot: zone 0 is top left.
+static void publishGrid() {
+  grid.timeMs = millis();
   for (int row = 0; row < 8; row++) {
     for (int col = 0; col < 8; col++) {
       int sensorRow = TOF_FLIP_ROWS ? 7 - row : row;
       int sensorCol = TOF_FLIP_COLS ? 7 - col : col;
-      event.tof.zones[row * 8 + col] = readZone(sensorRow * 8 + sensorCol);
+      grid.zones[row * 8 + col] = readZone(sensorRow * 8 + sensorCol);
     }
   }
-  xQueueSend(eventQueue, &event, 0);    // 0 = never wait: if full, drop it
+  xQueueOverwrite(tofMailbox, &grid);   // replaces the old grid, never waits
 }
 
 // Main loop of the sensor. Returns only when the sensor is lost:
@@ -116,7 +115,7 @@ static bool runSensor() {
   Serial.println("tof: INT and data OK");
 
   while (waitForFrame()) {
-    sendGrid();
+    publishGrid();
   }
   return true;
 }
@@ -138,8 +137,8 @@ static void tofTask(void *) {
   }
 }
 
-void tofStart(QueueHandle_t queue) {
-  eventQueue = queue;
+void tofStart(QueueHandle_t mailbox) {
+  tofMailbox = mailbox;
   // Stack 1024 words = 4 KB. Priority is lower than imu: the angle is more
   // urgent, and reading a grid takes long.
   xTaskCreate(tofTask, "tof", 1024, NULL, TASK_PRIO_LOW, &tofTaskHandle);

@@ -33,6 +33,7 @@ docs/PROTOCOL.md (BLE contract with ../penbot-host) before writing firmware.
 pio run                 # build
 pio run -t upload       # flash
 pio device monitor      # Serial, 115200
+pio test -e native      # tests on the PC, without the board
 ```
 
 KiCad 10 projects: `hardware/controller-antenna/` (controller) and

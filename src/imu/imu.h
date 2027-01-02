@@ -6,5 +6,5 @@
 // ready" on the INT wire, then reads it and updates the tilt angle.
 
 // Call once in setup(), after i2cBegin(). Every new measurement goes to
-// eventQueue as an Event.
-void imuStart(QueueHandle_t eventQueue);
+// the mailbox as ImuData, see sensor_data.h.
+void imuStart(QueueHandle_t mailbox);

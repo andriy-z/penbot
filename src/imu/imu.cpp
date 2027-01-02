@@ -2,8 +2,8 @@
 
 #include <Arduino.h>
 #include "config.h"
-#include "brain/events.h"
 #include "bus/i2c_bus.h"
+#include "sensor_data.h"
 
 // Sensor registers. They are the same in MPU-6050 and MPU-6500.
 const uint8_t REG_SMPLRT_DIV   = 0x19;
@@ -41,7 +41,7 @@ struct ImuSample {
 };
 
 static TaskHandle_t imuTaskHandle;
-static QueueHandle_t eventQueue;          // where to send measurements
+static QueueHandle_t imuMailbox;          // where to put the latest angle
 
 // Runs on every INT pulse. I2C is too slow for an interrupt handler, so it
 // only wakes the task.
@@ -183,12 +183,11 @@ static float updateAngle(float phi, const ImuSample &s, float bias, float dt) {
   return wrapAngle(phi);                  // 181 -> -179
 }
 
-static void sendAngle(float phi) {
-  static Event event;                     // static: too big for the stack
-  event.type = EVENT_IMU;
-  event.imu.timeMs = millis();
-  event.imu.phi = phi;
-  xQueueSend(eventQueue, &event, 0);      // 0 = never wait: if full, drop it
+static void publishAngle(float phi) {
+  ImuData data;
+  data.timeMs = millis();
+  data.phi = phi;
+  xQueueOverwrite(imuMailbox, &data);     // replaces the old angle, never waits
 }
 
 // Main loop of the sensor. Returns only when the sensor is lost:
@@ -211,7 +210,7 @@ static bool runSensor(uint8_t addr, float bias) {
     lastUs = nowUs;
 
     phi = updateAngle(phi, s, bias, dt);
-    sendAngle(phi);
+    publishAngle(phi);
   }
   return true;
 }
@@ -252,8 +251,8 @@ static void imuTask(void *) {
   }
 }
 
-void imuStart(QueueHandle_t queue) {
-  eventQueue = queue;
+void imuStart(QueueHandle_t mailbox) {
+  imuMailbox = mailbox;
   // Stack 512 words = 2 KB. Priority is above loop(), below Bluetooth.
   xTaskCreate(imuTask, "imu", 512, NULL, TASK_PRIO_NORMAL, &imuTaskHandle);
 }

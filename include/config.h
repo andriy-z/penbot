@@ -33,6 +33,11 @@
 #define TOF_MODEL      7
 #define TOF_ZONES      64   // 8x8 grid
 
+// Signal strength of a target, kcps/SPAD: below medium is "low". Not final:
+// tune them without the protective film and write them into docs/PROTOCOL.md.
+#define SIGNAL_MEDIUM  20
+#define SIGNAL_HIGH    100
+
 // Distance grid as the robot sees it: zone 0 is top left. How to turn the
 // grid depends on how the sensor is mounted: check by hand for each model.
 #if TOF_MODEL == 7
